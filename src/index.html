@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 아이 응급실 가이드(세종 기준)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+<style>
+/* VOICE  clinical, calm and exact: a parent opens this at 3 a.m. holding a crying child
+   IDEA   a hospital triage app: navy app bar, a four-step triage ladder, one directory of facilities with signage badges
+   PICTURE schematic distance map from Sejong, numbered pins tied to the facility cards
+   COLOUR brand navy #1B2B4B + accent #A8C4E0 on a cool grey ground; red only for danger, green only for calling
+   TYPE   Pretendard Variable when installed, Noto Sans KR otherwise; 800 headings, 500 text
+   LAYOUT triage first, then directory (sticky map + list), symptom guide, how the ER works; one column on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#0b111c);--surface:light-dark(#ffffff,#131b2a);--sunk:light-dark(#eef1f6,#0f1623);
+--ink:light-dark(#111827,#eef2f8);--ink2:light-dark(#4b5565,#a9b4c6);--ink3:light-dark(#6b7484,#8793a8);
+--line:light-dark(#e3e7ee,#243047);--navy:#1B2B4B;--navy2:light-dark(#1B2B4B,#2a3d63);--accent:#A8C4E0;
+--accentbg:light-dark(#e8f0f8,#1a2a42);--accentink:light-dark(#1B2B4B,#cfe0f2);
+--red:light-dark(#d1202f,#ff7480);--redbg:light-dark(#fff1f2,#2a141a);--redline:light-dark(#f6c9cd,#5a2530);
+--go:light-dark(#03884a,#33c27a);--gobtn:light-dark(#03884a,#18834d);--gobg:light-dark(#e7f6ee,#11291d);
+--pro:light-dark(#2556a3,#9cc3ff);--probg:light-dark(#e9f0fb,#152540);
+--teal:light-dark(#0f766e,#5fd4c7);--tealbg:light-dark(#e3f4f2,#10292a);
+--warn:light-dark(#9a5b00,#f4c46a);--warnbg:light-dark(#fff6e5,#2c2412);
+--gray:light-dark(#5b6473,#a3adbd);--graybg:light-dark(#eef0f4,#1c2433);
+--plum:light-dark(#6b3fa0,#c9a6f2);--plumbg:light-dark(#f2ecfa,#241a33);
+--tp-ped:#1D4ED8;--tp-reg:#7C3AED;--tp-loc:#0891B2;--tp-etc:#64748B;--tp-night:#DB2777;
+--shadow:0 1px 2px rgba(17,24,39,.05),0 4px 16px rgba(17,24,39,.06);
+--font:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 var(--font);letter-spacing:-.01em;overflow-x:clip}
+body.sheet-open{padding-bottom:210px}
+a{color:var(--pro)}
+h1,h2,h3{margin:0;word-break:keep-all;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+h1{font-size:clamp(28px,5vw,42px);text-wrap:balance}
+h2{font-size:22px}
+h3{font-size:18px;line-height:1.35}
+p{margin:0}
+button{font-family:inherit;color:inherit}
+.in{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+/* app bar */
+.bar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px);box-shadow:0 2px 12px rgba(11,17,28,.25)}
+.bar .in{display:flex;align-items:center;gap:8px;min-height:62px;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:none}
+.logo i::before{content:"";width:14px;height:14px;background:var(--navy);clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.b119{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:12px;background:#e5283a;color:#fff;font-weight:800;font-size:16px;text-decoration:none;border:0;flex:none}
+.b119 b{font-size:18px}
+.begen{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid rgba(168,196,224,.55);color:#fff;font-weight:700;font-size:14px;text-decoration:none;flex:none}
+@media(max-width:520px){.lg{display:none}.logo{font-size:15px}.b119,.begen{padding-inline:12px}}
+@media(max-width:360px){.logo i{display:none}}
+.jump{display:flex;gap:6px;overflow-x:auto;padding-block:0 10px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;color:#dbe6f3;text-decoration:none;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(168,196,224,.14)}
+/* hero */
+.hero{padding-block:26px 4px}
+.by{display:inline-block;font-size:15px;font-weight:700;color:var(--ink3);letter-spacing:0;vertical-align:middle;white-space:nowrap}
+.sub{margin-top:8px;font-size:18px;font-weight:700;color:var(--ink2)}
+.fresh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;font-size:14px;color:var(--ink2)}
+.ind{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;color:var(--ink)}
+.ind::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go)}
+.ind.old::before{background:var(--warn)}
+@media(prefers-reduced-motion:no-preference){.ind::before{animation:pulse 2.4s ease-out infinite}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--go) 55%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+.stale{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-weight:700;font-size:15px}
+.lead{margin-top:12px;color:var(--ink2);max-width:70ch}
+/* sections */
+.sec{padding-block:34px 8px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
+.sec-h p{color:var(--ink2);font-size:15px;max-width:64ch}
+.num-h{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--navy2);color:#fff;font-size:15px;margin-right:8px;vertical-align:2px}
+/* triage ladder */
+.ladder{display:grid;gap:12px}
+@media(min-width:900px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tier{border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px}
+.tier-h{display:flex;align-items:center;gap:10px}
+.tier-h b{font-size:18px;font-weight:800}
+.lv{flex:none;display:grid;place-items:center;min-width:46px;height:28px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:800;color:#fff}
+.t1{border-color:var(--redline);background:var(--redbg)}.t1 .lv{background:#e5283a}
+.t2 .lv{background:var(--warn)}.t3 .lv{background:var(--pro)}.t4 .lv{background:var(--gray)}
+.tier ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.tier .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.help{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--accentbg);font-size:15px}
+.help b{color:var(--accentink)}
+.src{font-size:13px;color:var(--ink3)}
+.src a{color:var(--ink3)}
+/* filters */
+.filters{display:grid;gap:10px;margin-bottom:16px}
+.frow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.flabel{font-size:13px;font-weight:800;color:var(--ink3);min-width:4.5em}
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--graybg);gap:2px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:6px 14px;border:0;border-radius:10px;background:transparent;font-weight:700;font-size:15px;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(17,24,39,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+
+.mece{font-size:13px;color:var(--ink3)}
+/* map + list */
+.grid{display:grid;gap:22px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.mapcol{position:sticky;top:120px}}
+.mapcard{border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:12px}
+.fig{position:relative;min-height:420px;border-radius:14px;background:var(--sunk);overflow:hidden}
+@media(max-width:600px){.fig{min-height:340px}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--sunk);stroke-width:4px;font-family:var(--font)}
+.fig svg .pt{stroke:none;paint-order:normal}
+.pin{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--ink2);padding-inline:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.note{margin-top:6px;font-size:13px;color:var(--ink3);padding-inline:4px}
+.live{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--graybg);font-size:14px}.live .lh{font-size:12px;font-weight:700;color:var(--ink3);margin-bottom:4px}.live .lm{margin:6px 0 0;padding-left:18px}.live .lm.kid li{color:var(--warn);font-weight:700}
+.list{display:grid;gap:12px}
+.grp{font-size:14px;font-weight:800;color:var(--ink3);padding:6px 2px 0}
+.card{border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:18px;scroll-margin-top:130px}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 70%,transparent),var(--shadow)}
+.ctop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px}
+.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-ok{background:var(--gobg);color:var(--go)}.b-pro{background:var(--probg);color:var(--pro)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-gray{background:var(--graybg);color:var(--gray)}.b-red{background:var(--redbg);color:var(--red)}.b-teal{background:var(--tealbg);color:var(--teal)}.b-plum{background:var(--plumbg);color:var(--plum)}
+.bt{color:#fff}.bt::before{background:#fff}
+.bt-ped{background:var(--tp-ped)}.bt-reg{background:var(--tp-reg)}.bt-loc{background:var(--tp-loc)}.bt-etc{background:var(--tp-etc)}.bt-night{background:var(--tp-night)}
+.sw{display:inline-block;width:11px;height:11px;flex:none;vertical-align:-1px}
+.sw-ped{background:var(--tp-ped);border-radius:50%}.sw-reg{background:var(--tp-reg);border-radius:2px}
+.sw-loc{background:var(--tp-loc);transform:rotate(45deg) scale(.85);border-radius:1px}
+.sw-etc{background:var(--tp-etc);border-radius:50%;outline:1.5px dashed var(--tp-etc);outline-offset:1.5px;width:9px;height:9px}
+.sw-night{border:2.5px solid var(--tp-night);border-radius:50%}
+.num.sw{display:grid;place-items:center;width:28px;height:28px;transform:none}.num.sw-reg{border-radius:7px}.num.sw-loc{transform:none;border-radius:7px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);width:32px;height:32px}
+.num.sw-etc{outline-offset:2px;width:28px;height:28px}.num.sw-night{background:transparent;color:var(--tp-night);border-width:3px;width:28px;height:28px}
+.km{margin-left:auto;font-weight:700;font-size:14px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:14px;color:var(--ink3);margin-top:2px}
+.attrs{margin-top:12px;border-radius:12px;background:var(--sunk);padding:4px 12px;display:grid}
+.attr{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;padding:8px 0;font-size:15px;border-top:1px solid var(--line)}
+.attr:first-child{border-top:0}
+.attr dt{font-size:13px;font-weight:800;color:var(--ink3);padding-top:2px}
+.attr dd{margin:0}
+.attr .badge{white-space:normal}
+.caution{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--redbg);color:var(--red);font-size:14.5px;font-weight:600}
+.phones{display:grid;gap:8px;margin-top:12px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:14px;border:1px solid var(--line)}
+.ph>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.ph .n{font-size:19px;font-weight:800;white-space:nowrap;user-select:text;font-variant-numeric:tabular-nums}
+.ph .l{font-size:13px;color:var(--ink3)}
+.ph .l em{font-style:normal;color:var(--warn);font-weight:700}
+@media(max-width:400px){.ph .n{font-size:18px}.ph .btn{padding:6px 12px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.call{background:var(--gobtn);border-color:var(--gobtn);color:#fff}
+.btn.red{background:#e5283a;border-color:#e5283a;color:#fff}
+.btn.ghost{border-color:transparent;background:var(--sunk)}
+details.acc{margin-top:10px;border-top:1px solid var(--line)}
+details.acc>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--ink2)}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s;margin-right:6px;flex:none}
+details.acc[open]>summary::after{transform:rotate(225deg)}
+dl.kv{margin:0 0 4px;display:grid;gap:6px;font-size:15px}
+dl.kv div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}
+dl.kv dt{color:var(--ink3);font-weight:700;font-size:14px}
+dl.kv dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--ink2)}
+/* symptom guide */
+.guide{display:grid;gap:10px}
+.sx{border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:0 18px}
+.sx>summary{list-style:none;cursor:pointer;min-height:60px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px}
+.sx>summary::-webkit-details-marker{display:none}
+.sx>summary small{font-size:13px;font-weight:600;color:var(--ink3);margin-left:auto;text-align:right}
+.sx>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:4px}
+.sx[open]>summary::after{transform:rotate(225deg)}
+.sxb{display:grid;gap:12px;padding:2px 0 18px}
+@media(min-width:900px){.sxb{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.blk{border-radius:12px;padding:12px 14px;background:var(--sunk)}
+.blk h4{margin:0 0 6px;font-size:14px;font-weight:800}
+.blk ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.blk.r{background:var(--redbg)}.blk.r h4{color:var(--red)}
+.blk.g h4{color:var(--go)}
+.blk.n h4{color:var(--ink2)}
+.sxf{grid-column:1/-1;font-size:13px;color:var(--ink3)}
+.sxf a{color:var(--ink3)}
+/* how-to */
+.how{display:grid;gap:14px}
+@media(min-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box{border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px}
+.box h3{margin-bottom:10px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.box p+p{margin-top:8px}
+.ktas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 6px}
+.ktas span{display:grid;place-items:center;height:36px;border-radius:8px;font-weight:800;font-size:14px;color:#fff}
+.ktas-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3)}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:24px 44px;font-size:14px;color:var(--ink2)}
+footer ul{margin:8px 0 0;padding-left:18px}
+footer li+li{margin-top:2px}
+footer p+p{margin-top:8px}
+/* bottom sheet + toast */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(11,17,28,.25);padding:10px 0 calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet[hidden]{display:none}
+.sheet .in{display:grid;gap:8px;max-width:760px}
+.grab{width:40px;height:4px;border-radius:9px;background:var(--line);margin:0 auto 4px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.sn{font-size:32px;font-weight:800;line-height:1.1;user-select:text;font-variant-numeric:tabular-nums}
+.sa{display:flex;gap:8px;flex-wrap:wrap}.sa .btn{flex:1 1 140px;min-height:52px;font-size:16px}
+.hint{font-size:13px;color:var(--ink3)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:no-preference){.toast{transition:opacity .2s,transform .2s}}
+</style>
+</head>
+<body>
+<div class="bar">
+<div class="in">
+<span class="logo"><i aria-hidden="true"></i>우리 아이 응급실 가이드</span>
+<a class="b119" href="tel:119" target="_top" data-name="119 응급의료 상담" data-number="119"><b>119</b>전화</a>
+<a class="begen" href="https://www.e-gen.or.kr" target="_blank" rel="noopener">E-Gen<span class="lg">&nbsp;실시간 병상</span></a>
+</div>
+<nav class="in jump" aria-label="구획 이동"><a href="#now">① 지금 어디로</a><a href="#finder">② 기관 찾기</a><a href="#guide">③ 증상별 대응</a><a href="#howto">④ 응급실 이용법</a><a href="#src">⑤ 출처·갱신</a></nav>
+</div>
+
+<header class="in hero">
+<h1>우리 아이 응급실 가이드(세종 기준) <span class="by">by JMSEO</span></h1>
+<p class="sub">증상으로 행선지 고르기 · 응급실과 야간 소아과 찾기 · 장중첩증 수용과 정복술 정보</p>
+<div class="fresh">
+<span class="ind" id="ind">대학병원 수용 정보 2026-11-25 05:41 기준</span>
+<span>청주권·야간 소아과·증상 안내 2026-11-28 확인</span><span>응급실 실시간 정보 매시간 · 기관 정보 매일 자동 갱신</span>
+</div>
+<p class="stale" id="stale" hidden></p>
+<p class="lead">세종에서 차로 갈 수 있는 응급의료기관과 야간 소아과 24곳을 기관 종류별로 하나의 목록에 모았습니다. 각 기관마다 소아 진료 체계, 장중첩증 수용 여부, 정복술 가능 여부를 따로 표시했습니다. 응급실 상황은 수시로 바뀌니 출발 전에 꼭 전화로 확인하세요.</p>
+</header>
+
+<section class="in sec" id="now" aria-label="지금 어디로 가야 하나요">
+<div class="sec-h"><h2><span class="num-h">1</span>지금 어디로 가야 하나요</h2><p>위에서부터 차례로 보고, 처음 해당하는 단계로 가세요.</p></div>
+<div class="ladder">
+<article class="tier t1">
+<div class="tier-h"><span class="lv">즉시</span><b>119를 부르세요</b></div>
+<ul>
+<li>깨워도 잘 깨지 않거나 반응이 약하고 축 늘어짐</li>
+<li>숨이 매우 빠르거나 끙끙거림, 입술·손톱이 푸르스름함</li>
+<li>경련이 5분 이상 계속되거나, 멈춘 뒤에도 의식이 잘 돌아오지 않음</li>
+<li>입·목·혀가 붓고 숨이 차는 알레르기 반응</li>
+<li>기침도 못 하고 숨을 못 쉬는 질식</li>
+</ul>
+<div class="go"><a class="btn red" href="tel:119" target="_top" data-name="119" data-number="119">119 전화</a></div>
+</article>
+<article class="tier t2">
+<div class="tier-h"><span class="lv">오늘 밤</span><b>소아 응급 진료가 되는 응급실로</b></div>
+<ul>
+<li>생후 3개월 미만인데 38℃ 이상(직장 체온 기준)</li>
+<li>간헐적으로 심하게 울며 보챔, 구토, 혈변·딸기잼 같은 변 (장중첩증 의심)</li>
+<li>눌러도 사라지지 않는 점 모양 발진</li>
+<li>단추형 전지·자석 여러 개·날카로운 물건을 삼킴, 약이나 세제를 먹음</li>
+<li>머리를 부딪힌 뒤 이유 없이 보채거나 처짐, 넓거나 깊은 화상</li>
+</ul>
+<div class="go"><a class="btn" href="#finder" data-preset="er">응급실 찾기</a></div>
+</article>
+<article class="tier t3">
+<div class="tier-h"><span class="lv">진료</span><b>야간 소아과(달빛어린이병원)로</b></div>
+<ul>
+<li>위 신호는 없지만 평소보다 처지고 잘 놀지 않음</li>
+<li>잘 마시지 않거나 기저귀가 6시간 넘게 젖지 않음</li>
+<li>열이 5일 이상 계속됨</li>
+<li>발열·기침·콧물·가벼운 구토나 설사로 진료가 필요할 때</li>
+</ul>
+<div class="go"><a class="btn" href="#finder" data-preset="night">야간 소아과 찾기</a></div>
+</article>
+<article class="tier t4">
+<div class="tier-h"><span class="lv">관찰</span><b>집에서 지켜보며 다음 날 진료</b></div>
+<ul>
+<li>위 단계 어디에도 해당하지 않음</li>
+<li>열이 39℃라도 잘 놀고 잘 마신다면 집에서 지켜볼 수 있어요. 체온 숫자보다 아이 상태가 더 중요합니다</li>
+<li>상태가 바뀌면 다시 위에서부터 확인하세요</li>
+</ul>
+</article>
+</div>
+<div class="help"><span><b>판단이 어려우면</b> 119 응급의료상담에서 어디로 갈지 안내받을 수 있어요.</span><span><b>1339</b> 콜센터에도 전화로 문의할 수 있어요.</span><a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">E-Gen 응급실·달빛어린이병원 찾기</a></div>
+<p class="src" style="margin-top:8px">기준: 질병관리청 국가건강정보포털 「소아 발열 대처법」 단계별 신호(빨강·노랑), 「가정 내 아동안전」, 「아나필락시스」, 「독극물 섭취」.</p>
+</section>
+
+<main class="in sec" id="finder" aria-label="기관 찾기">
+<div class="sec-h"><h2><span class="num-h">2</span>응급실 · 야간 소아과 찾기</h2><p>기관 하나는 한 종류에만 들어갑니다. 소아전문응급의료센터가 권역센터를 겸하면 소아전문으로 분류했습니다.</p></div>
+<div class="filters" role="group" aria-label="기관 필터">
+<div class="frow"><span class="flabel">권역</span>
+<div class="seg" id="fRegion">
+<button type="button" data-v="all" aria-pressed="true">전체</button>
+<button type="button" data-v="A" aria-pressed="false">세종·충청권</button>
+<button type="button" data-v="B" aria-pressed="false">경기·서울권</button></div></div>
+<div class="frow"><span class="flabel">기관 종류</span>
+<div class="chips" id="fType">
+<button type="button" class="chip" data-v="all" aria-pressed="true">전체</button>
+<button type="button" class="chip" data-v="er" aria-pressed="false">응급실 전체</button>
+<button type="button" class="chip" data-v="ped" aria-pressed="false"><i class="sw sw-ped"></i>소아전문응급의료센터</button>
+<button type="button" class="chip" data-v="reg" aria-pressed="false"><i class="sw sw-reg"></i>권역응급의료센터</button>
+<button type="button" class="chip" data-v="loc" aria-pressed="false"><i class="sw sw-loc"></i>지역응급의료센터</button>
+<button type="button" class="chip" data-v="etc" aria-pressed="false"><i class="sw sw-etc"></i>응급실(등급 확인 중)</button>
+<button type="button" class="chip" data-v="night" aria-pressed="false"><i class="sw sw-night"></i>야간 소아과 · 응급실 아님</button></div></div>
+<div class="frow"><span class="flabel">조건</span>
+<div class="chips" id="fCond">
+<button type="button" class="chip" data-v="intus" aria-pressed="false">장중첩 수용 명시만</button>
+<button type="button" class="chip" data-v="open" aria-pressed="false">지금 진료 시간만</button></div></div>
+<p class="mece" id="nowline"></p>
+</div>
+<div class="grid">
+<div class="mapcol"><div class="mapcard">
+<div class="fig" id="fig"><svg id="map" role="img" aria-label="세종 기준 기관 위치 개략도"></svg></div>
+<div class="legend"><span><i class="sw sw-ped"></i> 소아전문응급의료센터</span><span><i class="sw sw-reg"></i> 권역응급의료센터</span><span><i class="sw sw-loc"></i> 지역응급의료센터</span><span><i class="sw sw-etc"></i> 응급실(등급 확인 중)</span><span><i class="sw sw-night"></i> 야간 소아과(응급실 아님)</span></div>
+<p class="note" id="count"></p>
+<p class="note">원은 세종충남대병원에서 직선거리 50·100·150km입니다. 실제 도로 거리·시간과 다릅니다. 굵은 테두리 핀은 E-Gen에 장중첩 수용이 명시된 곳입니다. 지도 좌표를 확인 중인 기관은 목록에만 있습니다.</p>
+</div></div>
+<div class="list" id="list" aria-live="polite"></div>
+</div>
+</main>
+
+<section class="in sec" id="guide" aria-label="증상별 대응">
+<div class="sec-h"><h2><span class="num-h">3</span>증상별 대응</h2><p>각 항목은 언제 응급실로 가야 하는지와 가기 전에 할 일만 담았습니다. 약 용량은 제품 설명서와 의사·약사 안내를 따르세요.</p></div>
+<div class="guide" id="sxList"></div>
+</section>
+
+<section class="in sec" id="howto" aria-label="응급실 이용법">
+<div class="sec-h"><h2><span class="num-h">4</span>응급실 이용법</h2><p>도착부터 수납까지 알아두면 덜 당황합니다.</p></div>
+<div class="how">
+<article class="box">
+<h3>진료 순서는 도착순이 아니라 중증도순</h3>
+<p>응급의료센터에서는 의사 진찰 전에 한국형 응급환자 분류도구(KTAS)로 중증도를 먼저 나눕니다. 1등급이 가장 위급하고, 위급한 아이부터 진료합니다.</p>
+<div class="ktas" aria-hidden="true"><span style="background:#b4152b">1</span><span style="background:#e5283a">2</span><span style="background:#d98a00">3</span><span style="background:#2e8b57">4</span><span style="background:#3a6ea5">5</span></div>
+<div class="ktas-l"><span>소생·긴급 (1~2)</span><span>응급 (3)</span><span>경증·비응급 (4~5)</span></div>
+<p class="src" style="margin-top:8px">2016년부터 응급의료법에 따라 응급의료센터에서 시행. 복지부는 1~3등급을 중증·중등증으로 봅니다.</p>
+</article>
+<article class="box">
+<h3>경증이면 비용이 크게 늘 수 있어요</h3>
+<ul>
+<li>KTAS 4~5등급으로 분류된 경증·비응급 환자가 권역응급의료센터·전문응급의료센터·권역외상센터에서 진료받으면 본인부담률이 90%입니다.</li>
+<li>지역응급의료센터는 비응급(5등급)일 때 90%가 적용됩니다.</li>
+<li>1세 미만 아이도 경증·비응급이면 똑같이 90%가 적용됩니다.</li>
+<li>분류만 받고 진찰 전에 다른 병원으로 옮기면 따로 비용을 내지 않아도 됩니다.</li>
+</ul>
+<p class="src" style="margin-top:8px">2024-09-13 시행 국민건강보험법 시행규칙 개정, 건강보험심사평가원 질의응답.</p>
+</article>
+<article class="box">
+<h3>챙겨 갈 것</h3>
+<ul>
+<li>건강보험증이나 신분증(앱 화면도 가능), 아기수첩</li>
+<li>평소 먹는 약, 먹인 해열제 종류·복용 시각</li>
+<li>증상 시작 시각과 체온 기록</li>
+<li>혈변 기저귀·발진 사진, 경련 동영상</li>
+<li>삼킨 물건이나 약·세제 용기</li>
+<li>기저귀·여벌 옷·물티슈 (장중첩·수술 가능성이 있으면 먹이지 마세요)</li>
+</ul>
+</article>
+<article class="box">
+<h3>전화로 물어볼 것과 상담 창구</h3>
+<ul>
+<li>출발 전 병원에: 오늘 소아 응급 진료가 되는지, 해당 처치(예: 정복술·내시경)가 지금 되는지, 대기 상황</li>
+<li>119: 응급의료 상담과 갈 병원 안내, 구급차 이송</li>
+<li>1339 콜센터: 전화 문의</li>
+<li>E-Gen(응급의료포털): 실시간 병상·진료 제한 메시지, 달빛어린이병원 목록</li>
+<li>보호자 출입은 병원마다 1명으로 제한하는 경우가 많습니다</li>
+</ul>
+</article>
+</div>
+</section>
+
+<footer class="in" id="src">
+<p><b>⑤ 출처와 갱신</b></p>
+<p>응급실 수용 여부와 진료 일정은 매일 바뀝니다. 대학병원 13곳의 수용 정보는 <b>2026-11-25 05:41</b>, 청주권 응급실·야간 소아과와 증상·이용 안내는 <b>2026-11-28</b> 확인한 내용입니다. 응급실 가용병상과 진료 제한 메시지는 국립중앙의료원(E-Gen) 공공데이터로 매시간, 기관 좌표·공식 진료시간·운영 여부는 매일 자동 갱신됩니다. 장중첩 수용·정복술·증상 안내는 사람이 확인해 반영하며, 그사이 상태가 바뀔 수 있으니 출발 전 반드시 전화로 다시 확인하세요. <b>(미검증)</b> 표시 번호는 제보받은 번호로 공개 자료와 아직 대조하지 못했습니다. 기관 등급은 2026년 응급의료기관 재지정(2026-11 시행) 결과에 따라 바뀔 수 있습니다. "지금 진료 시간" 표시는 안내된 운영 시간으로 계산하며 공휴일과 임시 휴진은 반영하지 않습니다. 의학 정보는 일반 안내이며 진료를 대신하지 않습니다.</p>
+<ul>
+<li>응급의료포털 E-Gen(국립중앙의료원) 실시간 응급실 정보 — 2026-11-24/25 확인</li>
+<li>각 병원 공식 홈페이지·응급진료 안내 (서울대어린이병원, 서울아산병원, 삼성서울병원, 분당차병원, 세브란스병원, 순천향대 천안병원 등)</li>
+<li>소아전문응급의료센터 14곳 명단: 보건복지부 2026-05 지정 보도(데일리메디 등). 대전을지대병원 지역응급의료센터 재지정(2026-09), 청주한국병원 거점 지역응급의료센터 지정(2024-09)</li>
+<li>E-Gen 응급실 메시지 — 세종충남대 소아전문응급의료센터 11월 야간 제한 (게시 11/22~11/29, 11/28 확인)</li>
+<li>세종충남대병원 소아응급 야간 운영 일정 보도 (2026-03), 아주대병원 수요일 휴진 이력 (2025-04)</li>
+<li>청주·화성 달빛어린이병원 진료시간: 육아크루 지역별 안내, 굿닥·모두닥(공공데이터 기반) — 2026-11-28 확인. 오송 베스티안병원 달빛어린이병원 지정(KPI뉴스), 화상전문병원 지정(코메디닷컴)</li>
+<li>청주한국병원(충청북도 의료관광 안내), 청주성모병원(메디어스), 청주효성병원(충청북도 안내) 주소·대표번호</li>
+<li>증상 안내: <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6951" target="_blank" rel="noopener">질병관리청 국가건강정보포털</a> 「소아 발열 대처법」「크루프」「심폐소생술(기도폐쇄)」「대변 이상」「구역질과 구토」「가정 내 아동안전」「독극물 섭취」「외상성 뇌손상」「화상」「아나필락시스」「소아 청소년의 혈변 및 흑혈변」</li>
+<li>응급실 비용: 국민건강보험법 시행규칙(2024-09-13 시행), 건강보험심사평가원 질의응답(머니투데이 보도)</li>
+<li>병원 좌표: OpenStreetMap Nominatim (2026-11-25·11-28 조회, © OpenStreetMap contributors, ODbL). 건물 위치가 확인되지 않은 7곳은 지도에 표시하지 않음</li>
+<li>장중첩증 의학 정보: 김용국 외, 소아과 46(1), 2003 · StatPearls “Intussusception” · PMC7234032</li>
+</ul>
+</footer>
+
+<div class="sheet" id="sheet" hidden role="region" aria-label="전화 연결 보조"><div class="in">
+<div class="grab" aria-hidden="true"></div>
+<div class="sh"><span id="sName"></span><button type="button" class="btn ghost" id="sClose">닫기</button></div>
+<div class="sn" id="sNum"></div>
+<div class="sa"><a class="btn call" id="sCall" href="tel:119" target="_top">이 번호로 전화</a><button type="button" class="btn" id="sCopy">번호 복사</button></div>
+<p class="hint">전화가 연결되지 않으면 번호를 복사해 전화 앱에 붙여 넣으세요.</p>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const BASE_TIME = Date.parse("2026-11-25T05:41:00+09:00");
+const ORIGIN = { lat: 36.5196670, lng: 127.2581269 };
+/* 기관 통합 목록 — type: ped 소아전문응급의료센터 / reg 권역응급의료센터 / loc 지역응급의료센터 / etc 응급실(등급 확인 중) / night 야간 소아과(응급실 아님)
+   intus(장중첩 수용): yes 명시 / none 목록에 없음 / no 진료 제한 등록 / past 불가 등록 이력 / unk 자료 없음 / na 해당 없음
+   red(정복술): no 불가 / unk 미확인 / na 해당 없음 · sched: 24 / sj / ajou / n(wk,we) / unk · unverified:true = 제보 번호 */
+const F = [
+{id:"sejong-cnuh",region:"A",type:"ped",name:"세종충남대학교병원",tag:"세종 도담동",lat:36.5196670,lng:127.2581269,
+ phones:[{label:"응급실",number:"044-995-3010"},{label:"대표전화",number:"1800-3114"}],
+ address:"세종특별자치시 보듬7로 20 (도담동)",hours:"소아응급 주간 매일 10:00~22:00 · 야간(22:00~익일 10:00)은 제한 운영 · 성인 응급실 24시간",
+ ped:"소아전문응급의료센터 · 11월 야간은 목요일만 전체 진료",intus:"unk",red:"unk",sched:"sj",
+ caution:"E-Gen 응급실 메시지(게시 11/22~11/29): 11월에는 목요일을 제외한 매일 22시~다음날 10시에 응급·가정분만 신생아, 심폐소생술이 필요한 환자, 뇌전증지속상태 환자만 진료합니다. 이 시간에는 다른 응급실을 먼저 알아보고, 출발 전 꼭 전화로 확인하세요."},
+{id:"soonchunhyang-cheonan",region:"A",type:"ped",name:"순천향대학교 부속 천안병원",tag:"천안 봉명동 · 권역응급의료센터 겸함",lat:36.8027733,lng:127.1345420,
+ phones:[{label:"응급실",number:"041-570-2119"},{label:"대표전화",number:"041-570-2114"}],
+ address:"충청남도 천안시 동남구 순천향6길 31 (봉명동)",hours:"365일 24시간",
+ ped:"소아응급 전문의료진 상주 · 소아 전용 병상 14석",intus:"none",intusNote:"2026-11-25 04:10 E-Gen 수용 목록에 장중첩 미기재",red:"unk",sched:"24"},
+{id:"cnuh-daejeon",region:"A",type:"reg",name:"충남대학교병원",tag:"대전 중구 대사동",lat:36.3167543,lng:127.4161041,
+ phones:[{label:"대표전화",number:"1599-7123"}],
+ address:"대전광역시 중구 문화로 282 (대사동)",hours:"응급실 24시간",
+ ped:"소아 전용 병상 6석",intus:"no",intusNote:"E-Gen 진료 제한 등록 — 11/30 18:00까지 (11/25 02:50 확인)",red:"no",redNote:"소아 장중첩증 정복·소아 초음파 불가 — 11/30 18:00까지",sched:"24",
+ caution:"접수·진단은 되지만 정복술은 안 됩니다. 11/30 이후 해제 여부는 미확인입니다."},
+{id:"dankook",region:"A",type:"reg",name:"단국대학교병원",tag:"천안 안서동",lat:36.8420876,lng:127.1732901,
+ phones:[{label:"대표전화",number:"041-550-7114"}],
+ address:"충청남도 천안시 동남구 망향로 201 (안서동)",hours:"응급실 24시간",
+ ped:"소아 전용 병상 4석",intus:"past",intusNote:"11/24 E-Gen “장중첩/폐색(유아) 소아과 인력부족으로 수용 불가” — 11/24 08:00 만료, 이후 미확인",red:"unk",sched:"24"},
+{id:"cbnu",region:"A",type:"reg",name:"충북대학교병원",tag:"청주 서원구 개신동",lat:36.6231581,lng:127.4612249,
+ phones:[{label:"대표전화",number:"043-269-6114"}],
+ address:"충청북도 청주시 서원구 1순환로 776 (개신동)",hours:"응급실 24시간",
+ ped:"소아 전용 병상 8석 (11/25 새벽 6석 가용)",intus:"none",intusNote:"11/25 02:20 E-Gen 수용 목록에 소아 항목 없음",red:"unk",sched:"24"},
+{id:"eulji",region:"A",type:"loc",name:"대전을지대학교병원",tag:"대전 서구 둔산동 · 권역외상센터 운영",lat:36.3549067,lng:127.3819725,
+ phones:[{label:"대표전화",number:"042-259-1119"}],
+ address:"대전광역시 서구 둔산서로 95 (둔산동)",hours:"응급실 24시간",
+ ped:"확인된 자료 없음",intus:"unk",red:"unk",sched:"24",note:"2026-09 지역응급의료센터 재지정."},
+{id:"cj-hankook",region:"A",type:"loc",name:"청주한국병원",tag:"청주 상당구 영운동 · 거점 지역응급의료센터",lat:36.6201437,lng:127.4961030,
+ phones:[{label:"응급실",number:"043-222-6177",unverified:true},{label:"대표전화",number:"043-222-7000"}],
+ address:"충청북도 청주시 상당구 단재로 106 (영운동)",hours:"응급실 24시간",
+ ped:"응급의학과·소아청소년과 진료과 있음 · 소아 전문의 상주 여부 미확인",intus:"unk",red:"unk",sched:"24",note:"2024-09 거점 지역응급의료센터 지정(중증 응급환자 중심)."},
+{id:"cj-sungmo",region:"A",type:"etc",name:"청주성모병원",tag:"청주 청원구 주중동",lat:36.6730838,lng:127.4848201,
+ phones:[{label:"응급실",number:"043-219-8119",unverified:true},{label:"대표전화",number:"043-219-8000"}],
+ address:"충청북도 청주시 청원구 주성로 173-19 (주중동)",hours:"응급진료 가능 병원으로 안내됨",
+ ped:"확인된 자료 없음",intus:"unk",red:"unk",sched:"24"},
+{id:"cj-hyosung",region:"A",type:"etc",name:"청주효성병원",tag:"청주 상당구 금천동",
+ phones:[{label:"응급실",number:"043-222-8275",unverified:true},{label:"대표전화",number:"043-221-5000"}],
+ address:"충청북도 청주시 상당구 쇠내로 16 (금천동)",hours:"응급실 운영",
+ ped:"응급의학과·소아청소년과 진료과 있음 · 소아 전문의 상주 여부 미확인",intus:"unk",red:"unk",sched:"24"},
+{id:"snubh",region:"B",type:"reg",name:"분당서울대학교병원",tag:"성남 분당 구미동",lat:37.3492691,lng:127.1241351,
+ phones:[{label:"대표전화",number:"031-787-2114"}],
+ address:"경기도 성남시 분당구 구미로173번길 82 (구미동)",hours:"응급실 24시간",
+ ped:"소아 전용 병상 5석",intus:"yes",intusNote:"“장중첩/폐색 영유아(연령·체중 제한 없음, 소아청소년과·영상의학과 협진)” (11/24 E-Gen)",red:"unk",sched:"24",
+ note:"11/24 기준 응급실 정원 초과 상태였습니다."},
+{id:"bundang-cha",region:"B",type:"ped",name:"분당차병원",tag:"성남 분당 야탑동",lat:37.4102777,lng:127.1254412,
+ phones:[{label:"소아 직통",number:"031-780-3939"},{label:"대표전화",number:"031-780-5000"}],
+ address:"경기도 성남시 분당구 야탑로 59 (야탑동)",hours:"365일 24시간",
+ ped:"응급의학과·소아청소년과 전문의 24시간 · 소아영상검사 24시간",intus:"unk",red:"unk",sched:"24"},
+{id:"ajou",region:"B",type:"ped",name:"아주대학교병원",tag:"수원 원천동 · 권역응급의료센터 겸함",lat:37.2796829,lng:127.0479287,
+ phones:[{label:"응급실 안내",number:"031-219-7777"},{label:"대표전화",number:"1688-6114"}],
+ address:"경기도 수원시 영통구 월드컵로 164 (원천동)",hours:"소아응급전문의 24시간 상주",
+ ped:"소아응급전문의 24시간 상주",intus:"unk",red:"unk",sched:"ajou",
+ caution:"2025년 4월 기준 “수요일 07:00부터 익일 07:00까지 소아응급 진료를 운영하지 않음” 이력이 있습니다. 이후 변경 여부는 미확인입니다."},
+{id:"samsung-seoul",region:"B",type:"etc",name:"삼성서울병원",tag:"서울 강남 일원동",lat:37.4884518,lng:127.0853414,
+ phones:[{label:"응급실",number:"02-3410-2053"},{label:"대표전화",number:"1599-3114"}],
+ address:"서울특별시 강남구 일원로 81 (일원동)",hours:"24시간",
+ ped:"소아청소년과 전문의 24시간 상주",intus:"yes",intusNote:"“장중첩/폐색, 영유아(연령제한 없음)” (11/24 E-Gen)",red:"unk",sched:"24",
+ note:"2026년 권역응급의료센터 재지정에서 제외됐다는 보도가 있어 현재 등급은 확인 중입니다."},
+{id:"snuh-child",region:"B",type:"ped",name:"서울대학교어린이병원",tag:"서울 종로 연건동",lat:37.5791175,lng:126.9987329,
+ phones:[{label:"소아응급실",number:"02-2072-1282"},{label:"대표전화",number:"1588-5700"}],
+ address:"서울특별시 종로구 대학로 101 (연건동)",hours:"24시간",
+ ped:"소아응급 전용 공간 · 응급의학과·소아청소년과 전문의 24시간",intus:"unk",red:"unk",sched:"24",note:"상담전화는 운영하지 않습니다(상담은 119)."},
+{id:"asan-child",region:"B",type:"ped",name:"서울아산병원 어린이병원",tag:"서울 송파",lat:37.5263041,lng:127.1096013,
+ phones:[{label:"대표전화",number:"1688-7575"}],
+ address:"서울특별시 송파구 올림픽로43길 88",hours:"24시간",
+ ped:"소아 응급 전담 전문의·간호사 24시간",intus:"unk",red:"unk",sched:"24"},
+{id:"severance-child",region:"B",type:"ped",name:"세브란스병원",tag:"서울 서대문 · 2026-11 권역응급의료센터 신규 지정",lat:37.5622617,lng:126.9403921,
+ phones:[{label:"응급진료센터",number:"02-2227-7777"},{label:"대표전화",number:"1599-1004"}],
+ address:"서울특별시 서대문구 연세로 50-1",hours:"24시간 · 소아는 소아 구역에서 진료",
+ ped:"응급진료센터 소아 구역 운영 · 소아청소년과 당직",intus:"unk",red:"unk",sched:"24"},
+{id:"n-iwell",region:"A",type:"night",name:"아이웰어린이병원",tag:"청주 청원구 주성동 · 달빛어린이병원",
+ phones:[{label:"대표전화",number:"043-288-3535"}],address:"충청북도 청주시 청원구 주성로 273, 2~7층 (주성동)",
+ hours:"달빛 진료 평일 18:00~23:00 · 토·일·공휴일 09:00~18:00 · 접수는 30분 전 마감",ped:"소아청소년과",intus:"na",red:"na",sched:{wk:[18,23],we:[9,18]}},
+{id:"n-wellness",region:"A",type:"night",name:"웰니스어린이병원",tag:"청주 상당구 방서동 · 달빛어린이병원",
+ phones:[{label:"대표전화",number:"043-225-7700"}],address:"충청북도 청주시 상당구 2순환로2031번길 6-20 (방서동)",
+ hours:"달빛 진료 평일 18:00~23:00 · 토·일·공휴일 09:00~18:00 · 접수는 30분 전 마감",ped:"소아청소년과",intus:"na",red:"na",sched:{wk:[18,23],we:[9,18]}},
+{id:"n-seoulkids",region:"A",type:"night",name:"서울아동병원",tag:"청주 흥덕구 복대동 · 달빛어린이병원",
+ phones:[{label:"대표전화",number:"043-221-1122"}],address:"충청북도 청주시 흥덕구 가로수로 1317 (복대동)",
+ hours:"달빛 진료 평일 18:00~23:00 · 토·일·공휴일 09:00~18:00 · 접수는 30분 전 마감",ped:"소아청소년과",intus:"na",red:"na",sched:{wk:[18,23],we:[9,18]}},
+{id:"n-joel",region:"A",type:"night",name:"조엘소아청소년과의원",tag:"청주 흥덕구 가경동 · 달빛어린이병원",
+ phones:[{label:"대표전화",number:"043-235-8575"}],address:"충청북도 청주시 흥덕구 서부로 1303, 2층 (가경동)",
+ hours:"토·일·공휴일 09:00~21:00 · 평일 야간 진료 정보 없음",ped:"소아청소년과",intus:"na",red:"na",sched:{wk:null,we:[9,21]}},
+{id:"n-bestian",region:"A",type:"night",name:"오송베스티안병원",tag:"청주 흥덕구 오송읍 · 달빛어린이병원 · 화상전문병원",lat:36.6362223,lng:127.3216022,
+ phones:[{label:"응급실",number:"043-904-8925",unverified:true},{label:"대표전화",number:"043-910-7575",unverified:true}],address:"충청북도 청주시 흥덕구 오송읍 오송생명1로 191 (연제리 682-1)",
+ hours:"달빛 진료 평일 23:00까지(시작 시각 미확인) · 토·일·공휴일 10:00~18:00 (지정 보도 기준)",ped:"소아 경증 진료 · 보건복지부 지정 화상전문병원(응급실 운영)",intus:"na",red:"na",sched:{wk:["?",23],we:[10,18]},
+ note:"화상이면 이곳이 청주권 화상전문병원입니다. 장중첩증 정복술 가능 여부는 확인되지 않았습니다."},
+{id:"n-choids",region:"A",type:"night",name:"최동석소아청소년과의원",tag:"청주 상당구 용암동 · 소아청소년과의원",
+ phones:[{label:"대표전화",number:"043-298-7000",unverified:true}],address:"충청북도 청주시 상당구 월평로 182 (용암동)",
+ hours:"24시간 진료로 안내한 곳과 21시까지로 안내한 곳이 엇갈립니다",ped:"소아청소년과",intus:"na",red:"na",sched:"unk"},
+{id:"n-dtsungmo",region:"B",type:"night",name:"동탄성모병원",tag:"화성 동탄 산척동 · 달빛어린이병원",
+ phones:[{label:"대표전화",number:"031-375-1122"}],address:"경기도 화성시 동탄순환대로 127-19 (산척동)",
+ hours:"달빛 진료 평일 18:00~23:00 · 주말 마감은 안내마다 23시·18시로 다름",ped:"소아청소년과",intus:"na",red:"na",sched:{wk:[18,23],we:null}},
+{id:"n-bestkids",region:"B",type:"night",name:"베스트아이들병원",tag:"화성 동탄 · 달빛어린이병원",lat:37.2053061,lng:127.0724114,
+ phones:[{label:"대표전화",number:"031-613-8852"}],address:"경기도 화성시 동탄지성로 20 (OpenStreetMap 기준, 방문 전 확인)",
+ hours:"달빛 진료 평일 18:00~23:00 · 주말 진료 시간 미확인",ped:"소아청소년과",intus:"na",red:"na",sched:{wk:[18,23],we:null}}
+];
+const TYPE = {
+ ped:{t:"소아전문응급의료센터",c:"bt bt-ped",v:"--tp-ped"}, reg:{t:"권역응급의료센터",c:"bt bt-reg",v:"--tp-reg"},
+ loc:{t:"지역응급의료센터",c:"bt bt-loc",v:"--tp-loc"}, etc:{t:"응급실 · 등급 확인 중",c:"bt bt-etc",v:"--tp-etc"},
+ night:{t:"야간 소아과 · 응급실 아님",c:"bt bt-night",v:"--tp-night"} };
+const TYPE_ORDER = ["ped","reg","loc","etc","night"];
+const INTUS = { yes:["b-ok","E-Gen 수용 명시"], none:["b-warn","E-Gen 목록에 없음"], no:["b-red","진료 제한 등록"], past:["b-warn","불가 등록 이력"], unk:["b-gray","확인된 자료 없음"], na:["b-gray","해당 없음 (응급실 아님)"] };
+const RED = { no:["b-red","불가"], unk:["b-gray","미확인 — 출발 전 전화 확인"], na:["b-gray","해당 없음"] };
+const RG = { A:"세종·충청권", B:"경기·서울권" };
+
+const SX = [
+{t:"장중첩증 의심",s:"간헐적 심한 울음 · 구토 · 혈변",
+ r:["간헐적으로 심하게 아파하며 울고, 사이사이 멀쩡해 보이기도 함","구토","혈변 또는 점액 섞인 혈변(딸기잼 모양)","혈변 양이 많거나 아이가 많이 힘들어함"],
+ d:["정복술이 되는 대학병원 소아응급실로 바로 출발","출발 전 전화로 정복술 가능 여부 확인 (② 목록의 '장중첩 수용' 참고)","혈변이면 기저귀를 사진으로 남기기"],
+ n:["물·우유·약을 먹이지 않기 (시술·내시경·수술 대비 금식)","달빛어린이병원·동네 소아과로 먼저 가지 않기 — 대부분 정복술이 안 됨","시간 끌지 않기 — 늦을수록 정복 성공률이 떨어지고 장 괴사·천공 위험이 커짐"],
+ src:"국가건강정보포털 「소아 청소년의 혈변 및 흑혈변」, StatPearls"},
+{t:"고열",s:"체온보다 아이 상태",
+ r:["생후 3개월 미만이 38℃ 이상(직장 체온) — 컨디션과 상관없이","깨워도 반응이 약하거나 늘어짐","숨이 매우 빠르거나 끙끙거림, 입술·손톱이 푸르스름함","눌러도 사라지지 않는 점 모양 발진"],
+ d:["해열제는 아이가 힘들 때 편하게 해주는 약 — 체중에 맞는 용량, 제품 설명서의 간격 지키기","얇게 입히고 물은 조금씩 자주","열이 5일 이상이면 진료","발열 기준: 직장 38.0℃, 고막·구강 37.8℃, 겨드랑이 37.2℃"],
+ n:["두꺼운 옷·이불로 땀 빼기","미온수 마사지·두 해열제 번갈아 먹이기(일반적으로 권장하지 않음)","성인용 알약을 잘라 먹이기"],
+ src:"국가건강정보포털 「소아 발열 대처법」"},
+{t:"경련 · 열성경련",s:"대부분 5분 안에 멈춤",
+ r:["경련이 5분 이상 계속됨 → 119","멈춘 뒤에도 의식이 잘 돌아오지 않음","경련이 반복됨"],
+ d:["평평한 바닥에 옆으로 눕혀 침·토사물이 기도로 넘어가지 않게","옷의 단추·조이는 부분 풀기","시작 시각을 확인하고 지속 시간 재기","가능하면 동영상 촬영 — 진료에 큰 도움"],
+ n:["입에 손가락이나 물건 넣기 (혀를 깨물거나 삼키는 일은 일어나지 않음)"],
+ src:"국가건강정보포털 「소아 발열 대처법」, 대한소아청소년병원협회"},
+{t:"숨쉬기 힘듦 · 크루프 · 질식",s:"쌕쌕·컹컹 기침 · 숨찬 모습",
+ r:["가만히 있어도 숨쉴 때 심한 협착음(그르렁 소리)","호흡곤란, 불안해하며 창백해지거나 처짐","기침도 소리도 못 내고 숨을 못 쉬는 질식 → 119"],
+ d:["크루프(개 짖는 듯한 기침·쉰 목소리)는 밤에 심해지기 쉬움 — 가벼우면 가습과 안정","질식(1세 이상): 등 두드리기 5회 → 효과 없으면 복부 밀어내기 5회 반복, 동시에 119","1세 미만 영아는 방법이 다르니 119 안내에 따르기"],
+ n:["크게 기침하며 숨 쉬고 있을 때 등 두드리기 등으로 기침을 방해하기"],
+ src:"국가건강정보포털 「크루프(후두염)」「심폐소생술(이물질에 의한 기도폐쇄의 처치)」"},
+{t:"구토 · 설사 · 탈수",s:"소변량과 눈물이 단서",
+ r:["물만 마셔도 토해 수분을 전혀 못 먹음","소변이 크게 줄고(기저귀 6시간 넘게 안 젖음) 입이 마르고 눈물 없이 울며 처짐","혈변, 심한 복통, 반복 구토 (장중첩증도 확인)"],
+ d:["연령에 맞는 경구수분보충액을 조금씩 자주","모유·평소 식사는 가능한 한 유지","대변 사진 남기기"],
+ n:["생후 6개월 미만에게 의료진 지시 없이 물을 따로 먹이기","한 번에 많이 마시게 하기"],
+ src:"국가건강정보포털 「대변 이상」「구역질과 구토」「급성 바이러스 위장관염」「소아 발열 대처법」"},
+{t:"이물 삼킴",s:"단추형 전지 · 자석 · 날카로운 것",
+ r:["단추형(수은·코인) 전지를 삼킴","자석을 2개 이상 삼킴","날카롭거나 뾰족한 물체를 삼킴"],
+ d:["증상이 없어도 즉시 병원 — 내시경 제거가 필요할 수 있음","출발 전 소아 내시경이 되는지 전화 확인","같은 물건이나 포장을 가져가기"],
+ n:["증상이 없다고 집에서 지켜보기"],
+ src:"국가건강정보포털 「가정 내 아동안전」"},
+{t:"약 · 세제 · 화학물질을 먹음",s:"억지로 토하게 하지 않기",
+ r:["의식이 흐리거나 숨이 이상함, 경련 → 119","강산·강알칼리(락스·배수구 세정제 등)를 먹음","무엇을 얼마나 먹었는지 모름"],
+ d:["즉시 병원 — 증상이 없어도","약통·용기·남은 양을 가져가기","먹은 시각 기록"],
+ n:["억지로 토하게 하기 — 식도·폐 손상 위험","우유나 물을 마시게 하기","의식이 떨어진 아이에게 무엇이든 먹이기"],
+ src:"국가건강정보포털 「독극물 섭취」"},
+{t:"머리를 부딪힘",s:"24~48시간 관찰",
+ r:["의식 변화, 처짐, 이유 없이 보챔","심한 두통이나 통증·불편감을 보임"],
+ d:["영유아는 최소 24~48시간 자세히 관찰","증상이 생기면 바로 병원 — 눈에 보이지 않는 손상 확인"],
+ n:["겉으로 괜찮아 보인다고 관찰을 멈추기"],
+ src:"국가건강정보포털 「가정 내 아동안전」「외상성 뇌손상」"},
+{t:"화상",s:"흐르는 찬물 20분",
+ r:["2도 이상(물집) 화상이 넓음 — 몸 전체의 5% 이상이면 화상전문센터 고려","연기를 마심(흡입 화상)","화상 부위 깊이·넓이와 상관없이 병원 진료가 필요"],
+ d:["안전한 곳으로 옮긴 뒤 흐르는 찬물로 20분 이상 식히기","반지·팔찌 등 장신구는 붓기 전에 빨리 빼기","뜨거운 물에 젖은 옷은 가위로 잘라 벗기기","깨끗한 천으로 느슨하게 감싸 병원으로 — 청주권 화상전문병원: 오송베스티안병원"],
+ n:["물집 터뜨리기","뜨거운 물에 젖은 옷을 억지로 벗기기"],
+ src:"국가건강정보포털 「화상」「가정 내 아동안전」"},
+{t:"심한 알레르기 · 아나필락시스",s:"몇 분 안에 진행",
+ r:["두드러기와 함께 목·혀가 붓거나 숨참·쌕쌕거림 → 119","어지러움·축 처짐·실신","음식·약·벌에 쏘인 뒤 갑자기 구토·복통이 함께"],
+ d:["원인을 멈추고 평평한 곳에 눕혀 의식·호흡 확인","119 신고","처방받은 자가주사 에피네프린이 있으면 허벅지 바깥쪽에 주사","다리를 올려 순환 유지, 좋아져도 2차 반응이 올 수 있어 응급실로"],
+ n:["입으로 무엇이든 먹이기","좋아졌다고 집에서 지켜보기"],
+ src:"국가건강정보포털 「아나필락시스」「동물 및 곤충에 의한 응급상황」"}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const telHref = n => "tel:" + String(n).replace(/[^0-9+]/g, "");
+function km(a, b) {
+  const R = 6371, r = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+const hasXY = f => typeof f.lat === "number";
+/* 자동 갱신 데이터(국립중앙의료원 API) — GitHub Actions가 빌드 때 주입 */
+const LIVE = /*LIVE_JSON*/null;
+const GONE = [];
+if (LIVE && LIVE.fac) {
+  for (let i = F.length - 1; i >= 0; i--) {
+    const f = F[i], L = LIVE.fac[f.id];
+    if (!L) continue;
+    if (L.gone) { GONE.push(f.name); F.splice(i, 1); continue; }
+    if (typeof L.lat === "number" && typeof L.lng === "number") { f.lat = L.lat; f.lng = L.lng; }
+    f.live = L;
+  }
+}
+F.forEach(f => { f.km = hasXY(f) ? km(ORIGIN, f) : null; });
+F.sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || a.region.localeCompare(b.region) || (a.km ?? 9999) - (b.km ?? 9999));
+let pinNo = 0; F.forEach(f => { if (hasXY(f)) f.no = ++pinNo; });
+
+/* 지금 진료 시간 (KST) */
+function kst() {
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+  return { dow, h: (+g("hour") % 24) + (+g("minute")) / 60 };
+}
+const NOW = kst();
+function nowState(f) {
+  const s = f.sched, { dow, h } = NOW;
+  if (s === "24") return ["open", "응급실 24시간"];
+  if (s === "unk") return ["check", "진료 시간 확인 필요"];
+  if (s === "sj") {
+    if (h >= 10 && h < 22) return ["open", "소아응급 주간 운영 시간"];
+    const night = h >= 22 ? dow : (dow + 6) % 7;
+    if (Date.now() > Date.UTC(2026, 10, 29, 15, 0)) return ["check", "소아응급 야간 운영 확인 필요 · 성인 응급실은 24시간"];
+    return night === 4 ? ["check", "목요일 야간 진료일(11월) · 전화 확인"] : ["check", "야간 제한: 신생아·심폐소생술·뇌전증지속상태만"];
+  }
+  if (s === "ajou") {
+    const wedBlock = (dow === 3 && h >= 7) || (dow === 4 && h < 7);
+    return wedBlock ? ["check", "수요일 소아응급 휴진 이력 · 전화 확인"] : ["open", "소아응급 24시간"];
+  }
+  const weekend = dow === 0 || dow === 6, r = weekend ? s.we : s.wk;
+  if (!r) return ["check", weekend ? "주말 진료 시간 확인 필요" : "평일 야간 진료 정보 없음"];
+  if (r[0] === "?") return h < r[1] ? ["check", "평일 23시까지 · 시작 시각 확인"] : ["closed", "오늘 진료 끝"];
+  if (h >= r[0] && h < r[1]) return ["open", "지금 진료 시간"];
+  if (h < r[0]) return ["check", weekend ? "진료 시작 전" : "야간 진료 전 · 주간 진료는 전화 확인"];
+  return ["closed", "오늘 진료 끝"];
+}
+F.forEach(f => { f.now = nowState(f); });
+const NOWC = { open: "b-ok", check: "b-warn", closed: "b-gray" };
+
+const filter = { region: "all", type: "all", intus: false, open: false };
+let selected = null;
+const visible = () => F.filter(f =>
+  (filter.region === "all" || f.region === filter.region) &&
+  (filter.type === "all" || (filter.type === "er" ? f.type !== "night" : f.type === filter.type)) &&
+  (!filter.intus || f.intus === "yes") && (!filter.open || f.now[0] === "open"));
+
+function phoneRows(name, phones) {
+  return '<div class="phones">' + phones.map(p =>
+    '<div class="ph"><div><span class="n">' + esc(p.number) + '</span><span class="l">' + esc(p.label) + (p.unverified ? ' <em>(미검증)</em>' : '') + '</span></div>' +
+    '<a class="btn call" href="' + telHref(p.number) + '" target="_top" data-name="' + esc(name) + '" data-number="' + esc(p.number) + '">전화</a>' +
+    '<button type="button" class="btn cp" data-number="' + esc(p.number) + '">복사</button></div>').join("") + '</div>';
+}
+const dt = s => s && s.length >= 12 ? (+s.slice(4,6)) + "/" + (+s.slice(6,8)) + " " + s.slice(8,10) + ":" + s.slice(10,12) : "";
+function liveBlock(f) {
+  const L = f.live; if (!L || (!L.beds && !(L.msgs && L.msgs.length))) return "";
+  const nowS = (() => { const d = new Date(Date.now() + 9 * 3600000); return d.toISOString().replace(/[-T:]/g, "").slice(0, 14); })();
+  const ms = (L.msgs || []).filter(m => !m.to || m.to >= nowS);
+  const kid = ms.filter(m => /소아|신생아|영유아|어린이/.test(m.msg)), rest = ms.filter(m => !kid.includes(m));
+  const li = m => '<li>' + esc(m.msg) + (m.to ? ' <span class="tag">(~' + dt(m.to) + ')</span>' : '') + '</li>';
+  return '<div class="live"><p class="lh">E-Gen 실시간' + (L.beds && L.beds.at ? ' · ' + dt(L.beds.at) + ' 기준' : '') + '</p>' +
+    (L.beds && L.beds.hvec !== "" ? '<p>응급실 일반 가용병상 <b>' + esc(L.beds.hvec) + '</b></p>' : '') +
+    (kid.length ? '<ul class="lm kid">' + kid.map(li).join("") + '</ul>' : '') +
+    (rest.length ? '<details class="acc"><summary>그 밖의 진료 제한 메시지 ' + rest.length + '건</summary><ul class="lm">' + rest.map(li).join("") + '</ul></details>' : '') +
+    '</div>';
+}
+const DAYK = { 1:"월", 2:"화", 3:"수", 4:"목", 5:"금", 6:"토", 7:"일", 8:"공휴일" };
+const hm = s => s && s.length === 4 ? s.slice(0, 2) + ":" + s.slice(2) : s;
+function officialTimes(f) {
+  const t = f.live && f.live.times; if (!t || !Object.keys(t).length) return "";
+  return '<div><dt>공식 등록 진료시간</dt><dd>' + Object.keys(t).sort().map(d => DAYK[d] + " " + hm(t[d][0]) + "~" + hm(t[d][1])).join(" · ") + ' <span class="tag">(국립중앙의료원 등록 기준, 임시 휴진 미반영)</span></dd></div>';
+}
+function card(f) {
+  const T = TYPE[f.type], I = INTUS[f.intus], R = RED[f.red];
+  const kmT = f.km == null ? "지도 좌표 확인 중" : (f.km < 1 ? "세종 기준" : "직선 약 " + Math.round(f.km) + "km");
+  const mapTo = hasXY(f) ? "https://map.kakao.com/link/to/" + encodeURIComponent(f.name) + "," + f.lat + "," + f.lng : "https://map.kakao.com/link/search/" + encodeURIComponent(f.name);
+  return '<article class="card' + (selected === f.id ? " sel" : "") + '" id="c-' + esc(f.id) + '">' +
+    '<div class="ctop">' + (f.no ? '<span class="num sw sw-' + f.type + '">' + f.no + '</span>' : '') +
+    '<span class="badge ' + T.c + '">' + T.t + '</span><span class="badge ' + NOWC[f.now[0]] + '">' + esc(f.now[1] || "확인 필요") + '</span><span class="km">' + kmT + '</span></div>' +
+    '<h3>' + esc(f.name) + '</h3><p class="tag">' + esc(f.tag) + '</p>' +
+    '<dl class="attrs">' +
+    '<div class="attr"><dt>소아 진료</dt><dd>' + esc(f.ped) + '</dd></div>' +
+    '<div class="attr"><dt>장중첩 수용</dt><dd><span class="badge ' + I[0] + '">' + I[1] + '</span>' + (f.intusNote ? '<div class="tag">' + esc(f.intusNote) + '</div>' : '') + '</dd></div>' +
+    '<div class="attr"><dt>정복술</dt><dd><span class="badge ' + R[0] + '">' + R[1] + '</span>' + (f.redNote ? '<div class="tag">' + esc(f.redNote) + '</div>' : '') + '</dd></div>' +
+    '</dl>' +
+    (f.caution ? '<p class="caution">' + esc(f.caution) + '</p>' : "") +
+    liveBlock(f) +
+    phoneRows(f.name, f.phones) +
+    '<details class="acc"><summary>주소 · 운영 · 비고</summary><dl class="kv"><div><dt>주소</dt><dd>' + esc(f.address) + '</dd></div><div><dt>운영</dt><dd>' + esc(f.hours) + '</dd></div>' + officialTimes(f) + (f.note ? '<div><dt>비고</dt><dd>' + esc(f.note) + '</dd></div>' : '') + '</dl></details>' +
+    '<div class="acts"><a class="btn" href="' + mapTo + '" target="_blank" rel="noopener">카카오맵 ' + (hasXY(f) ? '길찾기' : '찾기') + '</a>' +
+    '<a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">네이버 지도</a>' +
+    (hasXY(f) ? '<button type="button" class="btn ghost onmap" data-id="' + esc(f.id) + '">지도에서 보기</button>' : '') + '</div></article>';
+}
+const list = document.getElementById("list");
+function renderList() {
+  const v = visible();
+  if (!v.length) list.innerHTML = '<p class="empty">조건에 맞는 기관이 없습니다. 필터를 바꿔 보세요.</p>';
+  else list.innerHTML = TYPE_ORDER.map(t => {
+    const g = v.filter(f => f.type === t);
+    return g.length ? '<p class="grp">' + TYPE[t].t + ' · ' + g.length + '곳</p>' + g.map(card).join("") : "";
+  }).join("");
+  document.getElementById("count").textContent = "현재 " + v.length + "곳 표시 (전체 " + F.length + "곳, 지도 표시 " + F.filter(hasXY).length + "곳)";
+}
+const DOWK = ["일","월","화","수","목","금","토"];
+document.getElementById("nowline").textContent = "지금 진료 시간 계산 기준: 한국 시간 " + DOWK[NOW.dow] + "요일 " + String(Math.floor(NOW.h)).padStart(2, "0") + ":" + String(Math.round((NOW.h % 1) * 60)).padStart(2, "0") + " · 공휴일·임시 휴진은 반영하지 않음";
+
+document.getElementById("sxList").innerHTML = SX.map(x =>
+  '<details class="sx"><summary>' + esc(x.t) + '<small>' + esc(x.s) + '</small></summary><div class="sxb">' +
+  '<div class="blk r"><h4>바로 응급실 · 119</h4><ul>' + x.r.map(i => '<li>' + esc(i) + '</li>').join("") + '</ul></div>' +
+  '<div class="blk g"><h4>가기 전 · 집에서 할 일</h4><ul>' + x.d.map(i => '<li>' + esc(i) + '</li>').join("") + '</ul></div>' +
+  '<div class="blk n"><h4>하지 말 것</h4><ul>' + x.n.map(i => '<li>' + esc(i) + '</li>').join("") + '</ul></div>' +
+  '<p class="sxf">출처: ' + esc(x.src) + '</p></div></details>').join("");
+
+function pinShape(f, x, y) {
+  const c = "var(" + TYPE[f.type].v + ")", st = f.intus === "yes" ? ' stroke="var(--ink)" stroke-width="3"' : ' stroke="var(--surface)" stroke-width="2"';
+  if (f.type === "reg") return '<rect x="' + (x - 13) + '" y="' + (y - 13) + '" width="26" height="26" rx="5" fill="' + c + '"' + st + '/>';
+  if (f.type === "loc") return '<rect x="' + (x - 11) + '" y="' + (y - 11) + '" width="22" height="22" rx="3" fill="' + c + '"' + st + ' transform="rotate(45 ' + x + ' ' + y + ')"/>';
+  if (f.type === "etc") return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="none" stroke="' + c + '" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="' + x + '" cy="' + y + '" r="13" fill="' + c + '"' + st + '/>';
+  if (f.type === "night") return '<circle cx="' + x + '" cy="' + y + '" r="13" fill="var(--surface)" stroke="' + c + '" stroke-width="4"/>';
+  return '<circle cx="' + x + '" cy="' + y + '" r="14" fill="' + c + '"' + st + '/>';
+}
+const svg = document.getElementById("map"), fig = document.getElementById("fig");
+function drawMap() {
+  const W = fig.clientWidth, Ht = fig.clientHeight, pad = 34;
+  if (!W || !Ht) return;
+  const M = F.filter(hasXY), pts = M.concat([ORIGIN]);
+  const cx = Math.cos(37 * Math.PI / 180);
+  const xs = pts.map(p => p.lng * cx), ys = pts.map(p => -p.lat);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const s = Math.min((W - pad * 2) / (maxX - minX), (Ht - pad * 2) / (maxY - minY));
+  const ox = (W - (maxX - minX) * s) / 2, oy = (Ht - (maxY - minY) * s) / 2;
+  const P = p => [ox + (p.lng * cx - minX) * s, oy + (-p.lat - minY) * s];
+  const o = P(ORIGIN), kmPx = s / 111;
+  const vis = new Set(visible().map(f => f.id));
+  let out = "";
+  [50, 100, 150].forEach(r => {
+    const rr = r * kmPx;
+    out += '<circle cx="' + o[0] + '" cy="' + o[1] + '" r="' + rr + '" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>';
+    if (o[0] - rr > 8) out += '<text x="' + (o[0] - rr + 6) + '" y="' + (o[1] - 6) + '" font-size="13" fill="var(--ink3)">' + r + 'km</text>';
+    else if (o[1] + rr < Ht - 6) out += '<text x="' + (o[0] + 8) + '" y="' + (o[1] + rr - 6) + '" font-size="13" fill="var(--ink3)">' + r + 'km</text>';
+  });
+  const nodes = M.map(f => { const p = P(f); return { f, x0: p[0], y0: p[1], x: p[0], y: p[1] }; });
+  for (let it = 0; it < 60; it++) {
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01;
+      if (d < 30) { const m = (30 - d) / 2, ux = dx / d, uy = dy / d; a.x -= ux * m; a.y -= uy * m; b.x += ux * m; b.y += uy * m; }
+    }
+    nodes.forEach(n => { n.x = Math.max(16, Math.min(W - 16, n.x)); n.y = Math.max(16, Math.min(Ht - 16, n.y)); });
+  }
+  out += '<g><rect x="' + (o[0] - 7) + '" y="' + (o[1] - 7) + '" width="14" height="14" rx="2" transform="rotate(45 ' + o[0] + ' ' + o[1] + ')" fill="var(--navy2)"/>' +
+    '<text x="' + (o[0] - 14) + '" y="' + (o[1] + 4) + '" text-anchor="end" font-size="14" font-weight="800" fill="var(--ink)">세종</text></g>';
+  nodes.forEach(n => {
+    const f = n.f, on = vis.has(f.id), sel = selected === f.id;
+    if (Math.hypot(n.x - n.x0, n.y - n.y0) > 3) out += '<line x1="' + n.x0 + '" y1="' + n.y0 + '" x2="' + n.x + '" y2="' + n.y + '" stroke="var(--ink3)" stroke-width="1"/><circle cx="' + n.x0 + '" cy="' + n.y0 + '" r="2.5" fill="var(--ink3)"/>';
+    out += '<g class="pin" data-id="' + esc(f.id) + '" tabindex="0" role="button" aria-label="' + f.no + '번 ' + esc(f.name) + '" opacity="' + (on ? 1 : 0.22) + '">' +
+      (sel ? '<circle cx="' + n.x + '" cy="' + n.y + '" r="20" fill="none" stroke="var(--accent)" stroke-width="3"/>' : "") +
+      pinShape(f, n.x, n.y) +
+      '<text x="' + n.x + '" y="' + (n.y + 5) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + (f.type === "night" ? "var(--tp-night)" : "#fff") + '" class="pt">' + f.no + '</text></g>';
+  });
+  svg.innerHTML = out;
+}
+const ro = new ResizeObserver(drawMap); ro.observe(fig);
+
+function select(id, scroll) {
+  selected = id;
+  document.querySelectorAll("#list .card").forEach(c => c.classList.toggle("sel", c.id === "c-" + id));
+  drawMap();
+  if (scroll) { const c = document.getElementById("c-" + id); if (c) c.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+}
+svg.addEventListener("click", e => { const g = e.target.closest(".pin"); if (!g) return; const id = g.getAttribute("data-id"); if (!visible().some(f => f.id === id)) { Object.assign(filter, { region: "all", type: "all", intus: false, open: false }); sync(); renderList(); } select(id, true); });
+svg.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".pin")) { e.preventDefault(); e.target.closest(".pin").dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
+
+function sync() {
+  document.querySelectorAll("#fRegion button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === filter.region));
+  document.querySelectorAll("#fType button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === filter.type));
+  document.querySelectorAll("#fCond button").forEach(b => b.setAttribute("aria-pressed", !!filter[b.dataset.v]));
+}
+function apply() { sync(); renderList(); drawMap(); }
+document.getElementById("fRegion").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filter.region = b.dataset.v; apply(); } });
+document.getElementById("fType").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filter.type = b.dataset.v; apply(); } });
+document.getElementById("fCond").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filter[b.dataset.v] = !filter[b.dataset.v]; apply(); } });
+document.querySelectorAll("[data-preset]").forEach(a => a.addEventListener("click", () => {
+  Object.assign(filter, { region: "all", type: a.dataset.preset === "night" ? "night" : "er", intus: false, open: false }); apply();
+}));
+
+const toastEl = document.getElementById("toast");
+let toastT = 0;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("on"), 2200); }
+const sheet = document.getElementById("sheet");
+let sheetNum = "";
+function showSheet(name, num) {
+  if (!num) return;
+  sheetNum = num;
+  document.getElementById("sName").textContent = name || "";
+  document.getElementById("sNum").textContent = num;
+  document.getElementById("sCall").href = telHref(num);
+  sheet.hidden = false; document.body.classList.add("sheet-open");
+}
+function copyNum(num) {
+  const digits = String(num).replace(/[^0-9+]/g, "");
+  const ok = "번호를 복사했어요 · 전화 앱에 붙여 넣으세요";
+  const fallback = () => {
+    const ta = document.createElement("textarea"); ta.value = digits; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, digits.length);
+    let done = false; try { done = document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(ta);
+    toast(done ? ok : "복사가 막혀 있어요 · 번호를 길게 눌러 선택하세요");
+  };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(digits).then(() => toast(ok), fallback); else fallback(); } catch (err) { fallback(); }
+}
+document.getElementById("sClose").addEventListener("click", () => { sheet.hidden = true; document.body.classList.remove("sheet-open"); });
+document.getElementById("sCopy").addEventListener("click", () => copyNum(sheetNum));
+document.addEventListener("click", e => {
+  const c = e.target.closest("a[data-number]");
+  if (c) { showSheet(c.getAttribute("data-name"), c.getAttribute("data-number")); return; }
+  const cp = e.target.closest("button.cp");
+  if (cp) { copyNum(cp.getAttribute("data-number")); return; }
+  const m = e.target.closest("button.onmap");
+  if (m) { select(m.getAttribute("data-id"), false); fig.scrollIntoView({ block: "center", behavior: "smooth" }); }
+});
+
+const days = Math.floor((Date.now() - BASE_TIME) / 86400000);
+if (days >= 1) {
+  const st = document.getElementById("stale");
+  st.textContent = "대학병원 수용 정보 기준 시점에서 " + days + "일 지났습니다. 수용 상태·진료 일정이 바뀌었을 수 있으니 E-Gen과 전화로 꼭 다시 확인하세요.";
+  st.hidden = false; document.getElementById("ind").classList.add("old");
+}
+if (LIVE) {
+  const ind = document.getElementById("ind"), age = (Date.now() - Date.parse(LIVE.generated)) / 3600000;
+  const g = document.createElement("span"); g.textContent = "실시간 정보 " + LIVE.generated.slice(5, 16).replace("-", "/").replace("T", " ") + " 갱신";
+  if (ind) ind.parentNode.appendChild(g);
+  if (age > 3) { const st = document.getElementById("stale"); st.textContent = "자동 갱신이 " + Math.floor(age) + "시간째 멈춰 있습니다. 실시간 정보가 오래됐을 수 있으니 E-Gen과 전화로 확인하세요."; st.hidden = false; }
+}
+if (GONE.length) document.getElementById("count").insertAdjacentHTML("afterend", '<p class="note">공공데이터에서 2일 연속 조회되지 않아 목록에서 뺀 기관: ' + GONE.map(esc).join(", ") + ' (폐업·이전 확인 중)</p>');
+renderList(); drawMap();
+}
+</script>
+</body>
+</html>

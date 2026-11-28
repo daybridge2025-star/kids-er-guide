@@ -1,0 +1,29 @@
+{
+  "_note": "페이지 기관 id → 국립중앙의료원 hpid (2026-11-28 API 이름검색으로 확인). er=true는 응급의료기관(실시간 병상·메시지 조회 대상)",
+  "facilities": {
+    "sejong-cnuh": {"hpid": "A1800441", "sido": "세종특별자치시", "er": true},
+    "soonchunhyang-cheonan": {"hpid": "A2400001", "sido": "충청남도", "er": true},
+    "cnuh-daejeon": {"hpid": "A1600001", "sido": "대전광역시", "er": true},
+    "dankook": {"hpid": "A2400002", "sido": "충청남도", "er": true},
+    "cbnu": {"hpid": "A2300001", "sido": "충청북도", "er": true},
+    "eulji": {"hpid": "A1600002", "sido": "대전광역시", "er": true},
+    "cj-hankook": {"hpid": "A2300007", "sido": "충청북도", "er": true},
+    "cj-sungmo": {"hpid": "A2300008", "sido": "충청북도", "er": true},
+    "cj-hyosung": {"hpid": "A2300003", "sido": "충청북도", "er": true},
+    "snubh": {"hpid": "A2100001", "sido": "경기도", "er": true},
+    "bundang-cha": {"hpid": "A2100030", "sido": "경기도", "er": true},
+    "ajou": {"hpid": "A2100002", "sido": "경기도", "er": true},
+    "samsung-seoul": {"hpid": "A1100010", "sido": "서울특별시", "er": true},
+    "snuh-child": {"hpid": "A1100017", "sido": "서울특별시", "er": true},
+    "asan-child": {"hpid": "A1100009", "sido": "서울특별시", "er": true},
+    "severance-child": {"hpid": "A1100007", "sido": "서울특별시", "er": true},
+    "n-iwell": {"hpid": "A2301646", "sido": "충청북도", "er": false},
+    "n-wellness": {"hpid": "A2302156", "sido": "충청북도", "er": false},
+    "n-seoulkids": {"hpid": "A2300023", "sido": "충청북도", "er": false},
+    "n-joel": {"hpid": "A2300219", "sido": "충청북도", "er": false},
+    "n-bestian": {"hpid": "A2302011", "sido": "충청북도", "er": true},
+    "n-choids": {"hpid": "A2300373", "sido": "충청북도", "er": false},
+    "n-dtsungmo": {"hpid": "A2116580", "sido": "경기도", "er": false},
+    "n-bestkids": {"hpid": "A2116799", "sido": "경기도", "er": false}
+  }
+}
