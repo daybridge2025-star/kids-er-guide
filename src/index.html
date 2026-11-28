@@ -474,7 +474,7 @@ const F = [
  address:"경기도 성남시 분당구 구미로173번길 82 (구미동)",hours:"응급실 24시간",
  ped:"소아 전용 병상 5석",intus:"yes",intusNote:"“장중첩/폐색 영유아(연령·체중 제한 없음, 소아청소년과·영상의학과 협진)” (11/24 E-Gen)",red:"unk",sched:"24",
  note:"11/24 기준 응급실 정원 초과 상태였습니다."},
-{id:"bundang-cha",region:"B",type:"ped",name:"분당차병원",tag:"성남 분당 야탑동",lat:37.4102777,lng:127.1254412,
+{id:"bundang-cha",region:"B",type:"ped",name:"분당차병원",naver:"차의과학대학교분당차병원",tag:"성남 분당 야탑동",lat:37.4102777,lng:127.1254412,
  phones:[{label:"소아 직통",number:"031-780-3939"},{label:"대표전화",number:"031-780-5000"}],
  address:"경기도 성남시 분당구 야탑로 59 (야탑동)",hours:"365일 24시간",
  ped:"응급의학과·소아청소년과 전문의 24시간 · 소아영상검사 24시간",intus:"unk",red:"unk",sched:"24"},
@@ -732,7 +732,7 @@ function card(f) {
     LP.top +
     '<div class="acts"><a class="btn call pcall" href="' + telHref(f.phones[0].number) + '" target="_top" data-name="' + esc(f.name) + '" data-number="' + esc(f.phones[0].number) + '"><span>전화</span><b>' + esc(f.phones[0].number) + '</b><small>' + esc(f.phones[0].label) + (f.phones[0].unverified ? ' · 미검증' : '') + '</small></a>' +
     '<a class="btn" href="' + mapTo + '" target="_blank" rel="noopener">카카오맵</a>' +
-    '<a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">네이버 지도</a>' +
+    '<a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(f.naver || f.name) + '" target="_blank" rel="noopener">네이버 지도</a>' +
     (hasXY(f) ? '<button type="button" class="btn ghost onmap" data-id="' + esc(f.id) + '">위치</button>' : '') + '</div>' +
     '<details class="acc"><summary>자세히' + (more.length ? ' · 다른 번호 ' + more.length + '개' : '') + ' · 운영 시간 · 소아 진료</summary>' +
     phoneRows(f.name, f.phones) +
