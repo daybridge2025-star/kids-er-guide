@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>우리 아이 응급실 가이드(세종 기준)</title>
+<title>우리 아이 응급실 가이드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
 <style>
@@ -68,6 +68,7 @@ button{font-family:inherit;color:inherit}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--go) 55%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
 .stale{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-weight:700;font-size:15px}
 .lead{margin-top:12px;color:var(--ink2);max-width:70ch}
+.meta{max-width:70ch}.meta .lead{margin:0 0 10px;font-size:15px}
 /* sections */
 .sec{padding-block:34px 8px}
 .sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
@@ -100,6 +101,16 @@ button{font-family:inherit;color:inherit}
 .chip[aria-pressed=true]{background:var(--navy2);border-color:var(--navy2);color:#fff}
 
 .mece{font-size:13px;color:var(--ink3)}
+.geo{border-color:var(--accent);color:var(--ink)}.geo::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid currentColor}
+.geo[aria-pressed=true]::before{background:#fff;border-color:#fff}
+@media(max-width:640px){.frow{flex-wrap:nowrap;gap:8px}.flabel{display:none}.frow>.chips,.frow>.seg{min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.frow>.chips::-webkit-scrollbar,.frow>.seg::-webkit-scrollbar{display:none}.chip,.seg button{flex:none}.geo-row{flex-wrap:wrap}}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px}.fact{display:inline-flex;align-items:center;gap:6px}.fact b{color:var(--ink3);font-weight:800}
+.livetop{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--graybg);font-size:14px}.livetop .lh{font-size:12px;font-weight:700;color:var(--ink3)}.livetop ul{margin:4px 0 0;padding-left:18px;color:var(--warn);font-weight:700}
+.lm{margin:6px 0 0;padding-left:18px;font-size:14px}
+.acts .btn{flex:1 1 auto}
+details.secd>summary{list-style:none;cursor:pointer}details.secd>summary::-webkit-details-marker{display:none}
+details.secd>summary h2::after{content:"펼치기";font-size:13px;font-weight:700;color:var(--ink3);margin-left:10px;vertical-align:3px}
+details.secd[open]>summary h2::after{content:"접기"}
 /* map + list */
 .grid{display:grid;gap:22px}
 @media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.mapcol{position:sticky;top:120px}}
@@ -140,7 +151,7 @@ button{font-family:inherit;color:inherit}
 .attr dt{font-size:13px;font-weight:800;color:var(--ink3);padding-top:2px}
 .attr dd{margin:0}
 .attr .badge{white-space:normal}
-.caution{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--redbg);color:var(--red);font-size:14.5px;font-weight:600}
+.caution{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--redbg);color:var(--red);font-size:14.5px;font-weight:600}
 .phones{display:grid;gap:8px;margin-top:12px}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:14px;border:1px solid var(--line)}
 .ph>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
@@ -213,7 +224,7 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 <body>
 <div class="bar">
 <div class="in">
-<span class="logo"><i aria-hidden="true"></i>우리 아이 응급실 가이드</span>
+<span class="logo"><i aria-hidden="true"></i>아이 응급실 가이드</span>
 <a class="b119" href="tel:119" target="_top" data-name="119 응급의료 상담" data-number="119"><b>119</b>전화</a>
 <a class="begen" href="https://www.e-gen.or.kr" target="_blank" rel="noopener">E-Gen<span class="lg">&nbsp;실시간 병상</span></a>
 </div>
@@ -221,14 +232,14 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 </div>
 
 <header class="in hero">
-<h1>우리 아이 응급실 가이드(세종 기준) <span class="by">by JMSEO</span></h1>
-<p class="sub">증상으로 행선지 고르기 · 응급실과 야간 소아과 찾기 · 장중첩증 수용과 정복술 정보</p>
-<div class="fresh">
-<span class="ind" id="ind">대학병원 수용 정보 2026-11-25 05:41 기준</span>
-<span>청주권·야간 소아과·증상 안내 2026-11-28 확인</span><span>응급실 실시간 정보 매시간 · 기관 정보 매일 자동 갱신</span>
-</div>
+<h1>우리 아이 응급실 가이드 <span class="by">by JMSEO</span></h1>
+<p class="sub">세종·충청·수도권 응급실과 야간 소아과 24곳</p>
+<div class="fresh"><span class="ind" id="ind">장중첩 수용 정보 2026-11-25 확인</span></div>
 <p class="stale" id="stale" hidden></p>
-<p class="lead">세종에서 차로 갈 수 있는 응급의료기관과 야간 소아과 24곳을 기관 종류별로 하나의 목록에 모았습니다. 각 기관마다 소아 진료 체계, 장중첩증 수용 여부, 정복술 가능 여부를 따로 표시했습니다. 응급실 상황은 수시로 바뀌니 출발 전에 꼭 전화로 확인하세요.</p>
+<details class="acc meta"><summary>이 페이지 안내 · 갱신 기준</summary>
+<p class="lead">응급의료기관과 야간 소아과 24곳을 기관 종류별로 모았습니다. 기관마다 소아 진료 체계, 장중첩증 수용 여부, 정복술 가능 여부를 표시했습니다. 응급실 상황은 수시로 바뀌니 출발 전에 꼭 전화로 확인하세요.</p>
+<p class="lead">대학병원 장중첩 수용 정보 2026-11-25 05:41 기준 · 청주권·야간 소아과·증상 안내 2026-11-28 확인 · 응급실 실시간 정보 매시간, 기관 정보 매일 자동 갱신</p>
+</details>
 </header>
 
 <section class="in sec" id="now" aria-label="지금 어디로 가야 하나요">
@@ -282,6 +293,7 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 <main class="in sec" id="finder" aria-label="기관 찾기">
 <div class="sec-h"><h2><span class="num-h">2</span>응급실 · 야간 소아과 찾기</h2><p>기관 하나는 한 종류에만 들어갑니다. 소아전문응급의료센터가 권역센터를 겸하면 소아전문으로 분류했습니다.</p></div>
 <div class="filters" role="group" aria-label="기관 필터">
+<div class="frow geo-row"><button type="button" class="chip geo" id="geo" aria-pressed="false">내 위치 기준 가까운 순</button><span class="mece" id="geoMsg">지금은 세종 기준 거리입니다</span></div>
 <div class="frow"><span class="flabel">권역</span>
 <div class="seg" id="fRegion">
 <button type="button" data-v="all" aria-pressed="true">전체</button>
@@ -304,22 +316,22 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 </div>
 <div class="grid">
 <div class="mapcol"><div class="mapcard">
-<div class="fig" id="fig"><svg id="map" role="img" aria-label="세종 기준 기관 위치 개략도"></svg></div>
+<div class="fig" id="fig"><svg id="map" role="img" aria-label="기관 위치 개략도"></svg></div>
 <div class="legend"><span><i class="sw sw-ped"></i> 소아전문응급의료센터</span><span><i class="sw sw-reg"></i> 권역응급의료센터</span><span><i class="sw sw-loc"></i> 지역응급의료센터</span><span><i class="sw sw-etc"></i> 응급실(등급 확인 중)</span><span><i class="sw sw-night"></i> 야간 소아과(응급실 아님)</span></div>
 <p class="note" id="count"></p>
-<p class="note">원은 세종충남대병원에서 직선거리 50·100·150km입니다. 실제 도로 거리·시간과 다릅니다. 굵은 테두리 핀은 E-Gen에 장중첩 수용이 명시된 곳입니다. 지도 좌표를 확인 중인 기관은 목록에만 있습니다.</p>
+<p class="note">원은 기준점(◆ 세종 또는 내 위치)에서 직선거리 50·100·150km입니다. 실제 도로 거리·시간과 다릅니다. 굵은 테두리 핀은 E-Gen에 장중첩 수용이 명시된 곳입니다.</p>
 </div></div>
 <div class="list" id="list" aria-live="polite"></div>
 </div>
 </main>
 
 <section class="in sec" id="guide" aria-label="증상별 대응">
-<div class="sec-h"><h2><span class="num-h">3</span>증상별 대응</h2><p>각 항목은 언제 응급실로 가야 하는지와 가기 전에 할 일만 담았습니다. 약 용량은 제품 설명서와 의사·약사 안내를 따르세요.</p></div>
-<div class="guide" id="sxList"></div>
+<details class="secd"><summary class="sec-h"><h2><span class="num-h">3</span>증상별 대응</h2><p>언제 응급실로 가야 하는지와 가기 전에 할 일. 약 용량은 제품 설명서와 의사·약사 안내를 따르세요.</p></summary>
+<div class="guide" id="sxList"></div></details>
 </section>
 
 <section class="in sec" id="howto" aria-label="응급실 이용법">
-<div class="sec-h"><h2><span class="num-h">4</span>응급실 이용법</h2><p>도착부터 수납까지 알아두면 덜 당황합니다.</p></div>
+<details class="secd"><summary class="sec-h"><h2><span class="num-h">4</span>응급실 이용법</h2><p>진료 순서, 비용, 챙겨 갈 것, 전화로 물어볼 것.</p></summary>
 <div class="how">
 <article class="box">
 <h3>진료 순서는 도착순이 아니라 중증도순</h3>
@@ -359,7 +371,7 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 <li>보호자 출입은 병원마다 1명으로 제한하는 경우가 많습니다</li>
 </ul>
 </article>
-</div>
+</div></details>
 </section>
 
 <footer class="in" id="src">
@@ -375,7 +387,7 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 <li>청주한국병원(충청북도 의료관광 안내), 청주성모병원(메디어스), 청주효성병원(충청북도 안내) 주소·대표번호</li>
 <li>증상 안내: <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6951" target="_blank" rel="noopener">질병관리청 국가건강정보포털</a> 「소아 발열 대처법」「크루프」「심폐소생술(기도폐쇄)」「대변 이상」「구역질과 구토」「가정 내 아동안전」「독극물 섭취」「외상성 뇌손상」「화상」「아나필락시스」「소아 청소년의 혈변 및 흑혈변」</li>
 <li>응급실 비용: 국민건강보험법 시행규칙(2024-09-13 시행), 건강보험심사평가원 질의응답(머니투데이 보도)</li>
-<li>병원 좌표: OpenStreetMap Nominatim (2026-11-25·11-28 조회, © OpenStreetMap contributors, ODbL). 건물 위치가 확인되지 않은 7곳은 지도에 표시하지 않음</li>
+<li>병원 좌표·공식 진료시간·응급실 실시간 정보: 국립중앙의료원 전국 응급의료기관 정보 조회 서비스, 전국 병·의원 찾기 서비스(공공데이터포털, 자동 갱신). 자동 수집이 실패하면 OpenStreetMap Nominatim 좌표(© OpenStreetMap contributors, ODbL)를 사용</li>
 <li>장중첩증 의학 정보: 김용국 외, 소아과 46(1), 2003 · StatPearls “Intussusception” · PMC7234032</li>
 </ul>
 </footer>
@@ -392,7 +404,8 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 <script>
 {
 const BASE_TIME = Date.parse("2026-11-25T05:41:00+09:00");
-const ORIGIN = { lat: 36.5196670, lng: 127.2581269 };
+const SEJONG = { lat: 36.5196670, lng: 127.2581269 };
+let ORIGIN = SEJONG, ORIGIN_NAME = "세종", geoOn = false;
 /* 기관 통합 목록 — type: ped 소아전문응급의료센터 / reg 권역응급의료센터 / loc 지역응급의료센터 / etc 응급실(등급 확인 중) / night 야간 소아과(응급실 아님)
    intus(장중첩 수용): yes 명시 / none 목록에 없음 / no 진료 제한 등록 / past 불가 등록 이력 / unk 자료 없음 / na 해당 없음
    red(정복술): no 불가 / unk 미확인 / na 해당 없음 · sched: 24 / sj / ajou / n(wk,we) / unk · unverified:true = 제보 번호 */
@@ -575,9 +588,12 @@ if (LIVE && LIVE.fac) {
     f.live = L;
   }
 }
-F.forEach(f => { f.km = hasXY(f) ? km(ORIGIN, f) : null; });
-F.sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || a.region.localeCompare(b.region) || (a.km ?? 9999) - (b.km ?? 9999));
-let pinNo = 0; F.forEach(f => { if (hasXY(f)) f.no = ++pinNo; });
+function order() {
+  F.forEach(f => { f.km = hasXY(f) ? km(ORIGIN, f) : null; });
+  F.sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || (geoOn ? 0 : a.region.localeCompare(b.region)) || (a.km ?? 9999) - (b.km ?? 9999));
+  let n = 0; F.forEach(f => { f.no = hasXY(f) ? ++n : undefined; });
+}
+order();
 
 /* 지금 진료 시간 (KST) */
 function kst() {
@@ -625,17 +641,16 @@ function phoneRows(name, phones) {
     '<button type="button" class="btn cp" data-number="' + esc(p.number) + '">복사</button></div>').join("") + '</div>';
 }
 const dt = s => s && s.length >= 12 ? (+s.slice(4,6)) + "/" + (+s.slice(6,8)) + " " + s.slice(8,10) + ":" + s.slice(10,12) : "";
-function liveBlock(f) {
-  const L = f.live; if (!L || (!L.beds && !(L.msgs && L.msgs.length))) return "";
-  const nowS = (() => { const d = new Date(Date.now() + 9 * 3600000); return d.toISOString().replace(/[-T:]/g, "").slice(0, 14); })();
+function liveParts(f) {
+  const L = f.live; if (!L || (!L.beds && !(L.msgs && L.msgs.length))) return { top: "", rest: "" };
+  const nowS = new Date(Date.now() + 9 * 3600000).toISOString().replace(/[-T:]/g, "").slice(0, 14);
   const ms = (L.msgs || []).filter(m => !m.to || m.to >= nowS);
   const kid = ms.filter(m => /소아|신생아|영유아|어린이/.test(m.msg)), rest = ms.filter(m => !kid.includes(m));
   const li = m => '<li>' + esc(m.msg) + (m.to ? ' <span class="tag">(~' + dt(m.to) + ')</span>' : '') + '</li>';
-  return '<div class="live"><p class="lh">E-Gen 실시간' + (L.beds && L.beds.at ? ' · ' + dt(L.beds.at) + ' 기준' : '') + '</p>' +
-    (L.beds && L.beds.hvec !== "" ? '<p>응급실 일반 가용병상 <b>' + esc(L.beds.hvec) + '</b></p>' : '') +
-    (kid.length ? '<ul class="lm kid">' + kid.map(li).join("") + '</ul>' : '') +
-    (rest.length ? '<details class="acc"><summary>그 밖의 진료 제한 메시지 ' + rest.length + '건</summary><ul class="lm">' + rest.map(li).join("") + '</ul></details>' : '') +
-    '</div>';
+  const top = '<div class="livetop"><p class="lh">E-Gen 실시간' + (L.beds && L.beds.at ? ' ' + dt(L.beds.at) : '') +
+    (L.beds && L.beds.hvec !== "" ? ' · 응급실 일반 가용병상 <b>' + esc(L.beds.hvec) + '</b>' : '') + '</p>' +
+    (kid.length ? '<ul>' + kid.map(li).join("") + '</ul>' : '') + '</div>';
+  return { top, rest: rest.length ? '<p class="lh" style="margin-top:8px"><b>그 밖의 진료 제한 메시지 ' + rest.length + '건</b></p><ul class="lm">' + rest.map(li).join("") + '</ul>' : "" };
 }
 const DAYK = { 1:"월", 2:"화", 3:"수", 4:"목", 5:"금", 6:"토", 7:"일", 8:"공휴일" };
 const hm = s => s && s.length === 4 ? s.slice(0, 2) + ":" + s.slice(2) : s;
@@ -644,25 +659,29 @@ function officialTimes(f) {
   return '<div><dt>공식 등록 진료시간</dt><dd>' + Object.keys(t).sort().map(d => DAYK[d] + " " + hm(t[d][0]) + "~" + hm(t[d][1])).join(" · ") + ' <span class="tag">(국립중앙의료원 등록 기준, 임시 휴진 미반영)</span></dd></div>';
 }
 function card(f) {
-  const T = TYPE[f.type], I = INTUS[f.intus], R = RED[f.red];
-  const kmT = f.km == null ? "지도 좌표 확인 중" : (f.km < 1 ? "세종 기준" : "직선 약 " + Math.round(f.km) + "km");
+  const T = TYPE[f.type], I = INTUS[f.intus], R = RED[f.red], LP = liveParts(f);
+  const kmT = f.km == null ? "" : (f.km < 1 ? "1km 이내" : "직선 약 " + Math.round(f.km) + "km");
   const mapTo = hasXY(f) ? "https://map.kakao.com/link/to/" + encodeURIComponent(f.name) + "," + f.lat + "," + f.lng : "https://map.kakao.com/link/search/" + encodeURIComponent(f.name);
+  const more = f.phones.slice(1);
   return '<article class="card' + (selected === f.id ? " sel" : "") + '" id="c-' + esc(f.id) + '">' +
     '<div class="ctop">' + (f.no ? '<span class="num sw sw-' + f.type + '">' + f.no + '</span>' : '') +
     '<span class="badge ' + T.c + '">' + T.t + '</span><span class="badge ' + NOWC[f.now[0]] + '">' + esc(f.now[1] || "확인 필요") + '</span><span class="km">' + kmT + '</span></div>' +
     '<h3>' + esc(f.name) + '</h3><p class="tag">' + esc(f.tag) + '</p>' +
-    '<dl class="attrs">' +
-    '<div class="attr"><dt>소아 진료</dt><dd>' + esc(f.ped) + '</dd></div>' +
-    '<div class="attr"><dt>장중첩 수용</dt><dd><span class="badge ' + I[0] + '">' + I[1] + '</span>' + (f.intusNote ? '<div class="tag">' + esc(f.intusNote) + '</div>' : '') + '</dd></div>' +
-    '<div class="attr"><dt>정복술</dt><dd><span class="badge ' + R[0] + '">' + R[1] + '</span>' + (f.redNote ? '<div class="tag">' + esc(f.redNote) + '</div>' : '') + '</dd></div>' +
-    '</dl>' +
+    '<div class="facts"><span class="fact"><b>장중첩</b><span class="badge ' + I[0] + '">' + I[1] + '</span></span><span class="fact"><b>정복술</b><span class="badge ' + R[0] + '">' + R[1] + '</span></span></div>' +
     (f.caution ? '<p class="caution">' + esc(f.caution) + '</p>' : "") +
-    liveBlock(f) +
-    phoneRows(f.name, f.phones) +
-    '<details class="acc"><summary>주소 · 운영 · 비고</summary><dl class="kv"><div><dt>주소</dt><dd>' + esc(f.address) + '</dd></div><div><dt>운영</dt><dd>' + esc(f.hours) + '</dd></div>' + officialTimes(f) + (f.note ? '<div><dt>비고</dt><dd>' + esc(f.note) + '</dd></div>' : '') + '</dl></details>' +
-    '<div class="acts"><a class="btn" href="' + mapTo + '" target="_blank" rel="noopener">카카오맵 ' + (hasXY(f) ? '길찾기' : '찾기') + '</a>' +
-    '<a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">네이버 지도</a>' +
-    (hasXY(f) ? '<button type="button" class="btn ghost onmap" data-id="' + esc(f.id) + '">지도에서 보기</button>' : '') + '</div></article>';
+    LP.top +
+    phoneRows(f.name, f.phones.slice(0, 1)) +
+    '<div class="acts"><a class="btn" href="' + mapTo + '" target="_blank" rel="noopener">카카오맵 길찾기</a>' +
+    (hasXY(f) ? '<button type="button" class="btn ghost onmap" data-id="' + esc(f.id) + '">지도에서 보기</button>' : '') + '</div>' +
+    '<details class="acc"><summary>자세히' + (more.length ? ' · 다른 번호 ' + more.length + '개' : '') + ' · 운영 시간 · 소아 진료</summary>' +
+    (more.length ? phoneRows(f.name, more) : '') +
+    '<dl class="kv" style="margin-top:10px"><div><dt>소아 진료</dt><dd>' + esc(f.ped) + '</dd></div>' +
+    (f.intusNote ? '<div><dt>장중첩</dt><dd>' + esc(f.intusNote) + '</dd></div>' : '') +
+    (f.redNote ? '<div><dt>정복술</dt><dd>' + esc(f.redNote) + '</dd></div>' : '') +
+    '<div><dt>주소</dt><dd>' + esc(f.address) + '</dd></div><div><dt>운영</dt><dd>' + esc(f.hours) + '</dd></div>' + officialTimes(f) +
+    (f.note ? '<div><dt>비고</dt><dd>' + esc(f.note) + '</dd></div>' : '') + '</dl>' + LP.rest +
+    '<div class="acts"><a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">네이버 지도</a></div>' +
+    '</details></article>';
 }
 const list = document.getElementById("list");
 function renderList() {
@@ -721,7 +740,7 @@ function drawMap() {
     nodes.forEach(n => { n.x = Math.max(16, Math.min(W - 16, n.x)); n.y = Math.max(16, Math.min(Ht - 16, n.y)); });
   }
   out += '<g><rect x="' + (o[0] - 7) + '" y="' + (o[1] - 7) + '" width="14" height="14" rx="2" transform="rotate(45 ' + o[0] + ' ' + o[1] + ')" fill="var(--navy2)"/>' +
-    '<text x="' + (o[0] - 14) + '" y="' + (o[1] + 4) + '" text-anchor="end" font-size="14" font-weight="800" fill="var(--ink)">세종</text></g>';
+    '<text x="' + (o[0] - 14) + '" y="' + (o[1] + 4) + '" text-anchor="end" font-size="14" font-weight="800" fill="var(--ink)">' + ORIGIN_NAME + '</text></g>';
   nodes.forEach(n => {
     const f = n.f, on = vis.has(f.id), sel = selected === f.id;
     if (Math.hypot(n.x - n.x0, n.y - n.y0) > 3) out += '<line x1="' + n.x0 + '" y1="' + n.y0 + '" x2="' + n.x + '" y2="' + n.y + '" stroke="var(--ink3)" stroke-width="1"/><circle cx="' + n.x0 + '" cy="' + n.y0 + '" r="2.5" fill="var(--ink3)"/>';
@@ -796,15 +815,35 @@ document.addEventListener("click", e => {
 const days = Math.floor((Date.now() - BASE_TIME) / 86400000);
 if (days >= 1) {
   const st = document.getElementById("stale");
-  st.textContent = "대학병원 수용 정보 기준 시점에서 " + days + "일 지났습니다. 수용 상태·진료 일정이 바뀌었을 수 있으니 E-Gen과 전화로 꼭 다시 확인하세요.";
+  st.textContent = "장중첩 수용 정보는 " + days + "일 전 확인한 내용입니다. 출발 전 전화로 꼭 확인하세요.";
   st.hidden = false; document.getElementById("ind").classList.add("old");
 }
 if (LIVE) {
   const ind = document.getElementById("ind"), age = (Date.now() - Date.parse(LIVE.generated)) / 3600000;
-  const g = document.createElement("span"); g.textContent = "실시간 정보 " + LIVE.generated.slice(5, 16).replace("-", "/").replace("T", " ") + " 갱신";
-  if (ind) ind.parentNode.appendChild(g);
-  if (age > 3) { const st = document.getElementById("stale"); st.textContent = "자동 갱신이 " + Math.floor(age) + "시간째 멈춰 있습니다. 실시간 정보가 오래됐을 수 있으니 E-Gen과 전화로 확인하세요."; st.hidden = false; }
+  ind.textContent = "실시간 정보 " + LIVE.generated.slice(5, 16).replace("-", "/").replace("T", " ") + " 갱신";
+  ind.classList.toggle("old", age > 3);
+  if (age > 3) { const st = document.getElementById("stale"); st.textContent = "자동 갱신이 " + Math.floor(age) + "시간째 멈춰 있습니다. E-Gen과 전화로 확인하세요."; st.hidden = false; }
 }
+const geoBtn = document.getElementById("geo"), geoMsg = document.getElementById("geoMsg");
+const INAPP = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+function setOrigin(o, name, on, msg) { ORIGIN = o; ORIGIN_NAME = name; geoOn = on; geoBtn.setAttribute("aria-pressed", String(on)); geoMsg.textContent = msg; order(); apply(); }
+function geoFail(e) {
+  geoBtn.disabled = false;
+  geoMsg.textContent = (INAPP ? "앱 안 브라우저에서는 위치가 막힐 수 있어요. 메뉴에서 '다른 브라우저로 열기' 후 다시 눌러 주세요."
+    : e && e.code === 1 ? "위치 권한이 꺼져 있어요. 브라우저 설정에서 허용하면 가까운 순으로 볼 수 있어요." : "위치를 가져오지 못했어요.") + " 지금은 세종 기준입니다.";
+}
+geoBtn.addEventListener("click", () => {
+  if (geoOn) { setOrigin(SEJONG, "세종", false, "지금은 세종 기준 거리입니다"); return; }
+  if (!navigator.geolocation) { geoFail(); return; }
+  geoBtn.disabled = true; geoMsg.textContent = "위치 확인 중…";
+  navigator.geolocation.getCurrentPosition(p => {
+    geoBtn.disabled = false;
+    setOrigin({ lat: p.coords.latitude, lng: p.coords.longitude }, "내 위치", true, "내 위치 기준 가까운 순(직선거리) · 위치는 이 화면에서만 쓰고 저장하지 않아요");
+  }, geoFail, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+});
+function openSec(hash) { const t = hash && document.querySelector(hash); const d = t && t.querySelector("details.secd"); if (d) d.open = true; }
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => openSec(a.getAttribute("href"))));
+openSec(location.hash);
 if (GONE.length) document.getElementById("count").insertAdjacentHTML("afterend", '<p class="note">공공데이터에서 2일 연속 조회되지 않아 목록에서 뺀 기관: ' + GONE.map(esc).join(", ") + ' (폐업·이전 확인 중)</p>');
 renderList(); drawMap();
 }
