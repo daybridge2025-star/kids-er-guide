@@ -68,7 +68,7 @@ button{font-family:inherit;color:inherit}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--go) 55%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
 .stale{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-weight:700;font-size:15px}
 .lead{margin-top:12px;color:var(--ink2);max-width:70ch}
-.meta{max-width:70ch}.meta .lead{margin:0 0 10px;font-size:15px}
+.notice{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--graybg);font-size:14px;color:var(--ink2);max-width:70ch}.meta{max-width:70ch}.meta .lead{margin:0 0 10px;font-size:15px}
 /* sections */
 .sec{padding-block:34px 8px}
 .sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
@@ -107,7 +107,7 @@ button{font-family:inherit;color:inherit}
 .facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px}.fact{display:inline-flex;align-items:center;gap:6px}.fact b{color:var(--ink3);font-weight:800}
 .livetop{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--graybg);font-size:14px}.livetop .lh{font-size:12px;font-weight:700;color:var(--ink3)}.livetop ul{margin:4px 0 0;padding-left:18px;color:var(--warn);font-weight:700}
 .lm{margin:6px 0 0;padding-left:18px;font-size:14px}
-.acts .btn{flex:1 1 auto}.acts .pcall{flex:1 1 100%;gap:8px;font-size:16px}.acts .pcall b{font-variant-numeric:tabular-nums;font-size:17px}.plabel{font-size:12.5px;color:var(--ink3);margin-top:4px;padding-left:4px}
+.acts .btn{flex:1 1 auto}.acts .pcall{flex:1 1 100%;gap:8px;font-size:16px}.acts .pcall b{font-variant-numeric:tabular-nums;font-size:17px}.acts .pcall small{font-size:12px;font-weight:600;opacity:.85}.warnc{background:var(--warnbg);color:var(--warn)}
 @media(max-width:640px){.card{padding:14px}.ctop{margin-bottom:6px}}
 details.secd>summary{list-style:none;cursor:pointer}details.secd>summary::-webkit-details-marker{display:none}
 details.secd>summary h2::after{content:"펼치기";font-size:13px;font-weight:700;color:var(--ink3);margin-left:10px;vertical-align:3px}
@@ -206,7 +206,7 @@ dl.kv dd{margin:0}
 footer{border-top:1px solid var(--line);margin-top:30px;padding-block:24px 44px;font-size:14px;color:var(--ink2)}
 footer ul{margin:8px 0 0;padding-left:18px}
 footer li+li{margin-top:2px}
-.upd{margin:8px 0 10px}.upd li+li{margin-top:6px}
+.upd{margin:8px 0 10px}.legal{margin:8px 0 12px}.legal li+li{margin-top:6px}footer a{color:var(--accentink,var(--ink2))}.upd li+li{margin-top:6px}
 footer p+p{margin-top:8px}
 /* bottom sheet + toast */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(11,17,28,.25);padding:10px 0 calc(16px + env(safe-area-inset-bottom,0px))}
@@ -236,6 +236,7 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 <header class="in hero">
 <h1>우리 아이 응급실 가이드 <span class="by">by JMSEO</span></h1>
 <p class="sub">세종·충청·수도권 응급실과 야간 소아과 24곳</p>
+<p class="notice">개인이 비영리로 만든 <b>참고용</b> 안내입니다. 실제 병원 정보와 다를 수 있으니 <b>출발 전 반드시 병원에 전화로 확인</b>하세요. 위급하면 바로 119.</p>
 <div class="fresh"><span class="ind" id="ind">장중첩 수용 정보 2026-11-25 확인</span></div>
 <p class="stale" id="stale" hidden></p>
 <details class="acc meta"><summary>이 페이지 안내 · 갱신 기준</summary>
@@ -385,19 +386,30 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 <li><b>청주권 응급실 · 야간 소아과 운영 문구, 증상 · 응급실 이용 안내</b>: 사람이 확인해 반영 · 2026-11-28 확인</li>
 </ul>
 <p>사람이 확인하는 정보는 매주 일요일 새벽 점검합니다. 그사이 상태가 바뀔 수 있으니 출발 전 반드시 전화로 다시 확인하세요. <b>(미검증)</b> 표시 번호는 제보받은 번호로 공개 자료와 아직 대조하지 못했습니다. 기관 등급은 2026년 응급의료기관 재지정(2026-11 시행) 결과에 따라 바뀔 수 있습니다. "지금 진료 시간" 표시는 안내된 운영 시간으로 계산하며 공휴일과 임시 휴진은 반영하지 않습니다. 의학 정보는 일반 안내이며 진료를 대신하지 않습니다.</p>
+<p><b>이용 안내와 책임의 한계</b></p>
+<ul class="legal">
+<li>이 페이지는 개인(JMSEO)이 비영리로 만든 <b>참고용 안내</b>이며, 병원·보건복지부·국립중앙의료원 등 정부·공공기관의 공식 서비스가 아닙니다. 어떤 병원으로부터도 대가를 받지 않으며 특정 병원을 홍보하거나 추천하지 않습니다.</li>
+<li>공공데이터, 병원 안내, 언론 보도를 모아 정리했지만 <b>정확성·최신성·완전성을 보장하지 않습니다.</b> 병원 운영, 진료 가능 여부, 전화번호, 진료시간은 예고 없이 바뀔 수 있고 실제와 다를 수 있습니다. 출발 전 반드시 해당 병원에 전화로 확인하세요.</li>
+<li>의학 정보는 일반적인 안내로, 의사의 진찰·진단·치료를 대신하지 않습니다. 진료 여부와 방법은 반드시 의료진과 상의하세요. 생명이 위급하거나 판단이 어려우면 바로 <b>119</b>에 전화하세요.</li>
+<li>작성자는 이 페이지 정보를 이용해 내린 판단과 그 결과에 대해 법령이 허용하는 범위에서 책임을 지지 않습니다.</li>
+<li>위치 정보: '내 위치 기준' 버튼을 누르고 허용한 경우에만 휴대폰 브라우저 안에서 거리 계산에 쓰입니다. 위치는 서버로 전송되거나 저장되지 않으며, 이 페이지는 쿠키나 방문 분석 도구를 쓰지 않습니다.</li>
+<li>공공데이터: 국립중앙의료원이 공공데이터포털에서 제공하는 데이터를 이용했습니다(이용허락범위 제한 없음). 원 데이터의 오류나 지연은 이 페이지에 그대로 반영될 수 있습니다.</li>
+<li>잘못된 정보 신고·정정 요청: <a href="https://github.com/daybridge2025-star/kids-er-guide/issues" target="_blank" rel="noopener">GitHub 이슈</a> (확인 후 반영합니다)</li>
+</ul>
 <p><b>참고한 자료</b></p>
 <ul>
-<li>응급의료포털 E-Gen(국립중앙의료원) 실시간 응급실 정보 — 장중첩 수용 여부 2026-11-24/25 확인</li>
-<li>각 병원 공식 홈페이지·응급진료 안내 (서울대어린이병원, 서울아산병원, 삼성서울병원, 분당차병원, 세브란스병원, 순천향대 천안병원 등)</li>
-<li>소아전문응급의료센터 14곳 명단: 보건복지부 2026-05 지정 보도(데일리메디 등). 대전을지대병원 지역응급의료센터 재지정(2026-09), 청주한국병원 거점 지역응급의료센터 지정(2024-09)</li>
-<li>E-Gen 응급실 메시지 — 세종충남대 소아전문응급의료센터 11월 야간 제한 (게시 11/22~11/29, 11/28 확인)</li>
-<li>세종충남대병원 소아응급 야간 운영 일정 보도 (2026-03), 아주대병원 수요일 휴진 이력 (2025-04)</li>
-<li>청주·화성 달빛어린이병원 진료시간 문구: 육아크루 지역별 안내, 굿닥·모두닥(공공데이터 기반) — 2026-11-28 확인(공식 등록 진료시간은 카드 ‘자세히’에 자동 표시). 오송 베스티안병원 달빛어린이병원 지정(KPI뉴스), 화상전문병원 지정(코메디닷컴)</li>
-<li>청주한국병원(충청북도 의료관광 안내), 청주성모병원(메디어스), 청주효성병원(충청북도 안내) 주소·대표번호</li>
+<li><a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털 E-Gen</a>(국립중앙의료원) — 장중첩 수용 여부 2026-11-24/25 확인, 응급실 메시지(세종충남대 소아전문응급의료센터 11월 야간 제한, 게시 11/22~11/29) 11/28 확인</li>
+<li>병원 좌표·대표전화·공식 진료시간·응급실 실시간 정보(자동 갱신): <a href="https://www.data.go.kr/data/15000563/openapi.do" target="_blank" rel="noopener">국립중앙의료원 전국 응급의료기관 정보 조회 서비스</a>, <a href="https://www.data.go.kr/data/15000736/openapi.do" target="_blank" rel="noopener">전국 병·의원 찾기 서비스</a> (공공데이터포털). 자동 수집이 실패한 경우 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 좌표 사용(© OpenStreetMap contributors, ODbL)</li>
+<li>소아전문응급의료센터 14곳: <a href="https://medigatenews.com/news/3206364557" target="_blank" rel="noopener">보건복지부 2개소 추가 지정(메디게이트뉴스, 2026-05-15)</a>, <a href="https://dailymedi.com/news/news_view.php?wr_id=939305" target="_blank" rel="noopener">14곳 명단(데일리메디)</a></li>
+<li><a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1170582" target="_blank" rel="noopener">대전을지대병원 지역응급의료센터 재지정(메디칼타임즈, 2026-09-08)</a></li>
+<li>세종충남대 소아응급 운영 이력: <a href="https://www.kukinews.com/article/view/kuk202602100069" target="_blank" rel="noopener">2026년 1월 제한 운영 해제 보도(쿠키뉴스, 2026-02-10)</a></li>
+<li>아주대병원 소아응급: <a href="https://www.dailymedi.com/news/news_view.php?wr_id=941999" target="_blank" rel="noopener">소아응급 전문의 사직 예고 보도(데일리메디, 2026-10-29)</a>, <a href="https://www.ajunews.com/view/20240903150147758" target="_blank" rel="noopener">2024년 수·토 제한 진료 보도(아주경제, 2024-09-03)</a></li>
+<li>오송 베스티안병원: <a href="https://kpinews.kr/newsView/1065604099227545" target="_blank" rel="noopener">달빛어린이병원 지정·진료시간(KPI뉴스)</a>, <a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1137994" target="_blank" rel="noopener">화상 전문병원 제4기 지정 보도(메디칼타임즈)</a></li>
+<li>청주 달빛어린이병원 진료시간 문구: <a href="https://www.yugacrew.com/crewletter/moonlight-hospital-cheongju" target="_blank" rel="noopener">육아크루 청주 안내</a> (2026-11-28 확인). 공식 등록 진료시간은 카드 '자세히'에 자동 표시</li>
+<li>응급실 직통번호: 각 병원 공식 홈페이지·응급진료 안내(서울대어린이병원, 서울아산병원, 삼성서울병원, 분당차병원, 세브란스병원, 순천향대 천안병원 등) — 2026-11-24/25 확인(개별 링크 미기재)</li>
 <li>증상 안내: <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6951" target="_blank" rel="noopener">질병관리청 국가건강정보포털</a> 「소아 발열 대처법」「크루프」「심폐소생술(기도폐쇄)」「대변 이상」「구역질과 구토」「가정 내 아동안전」「독극물 섭취」「외상성 뇌손상」「화상」「아나필락시스」「소아 청소년의 혈변 및 흑혈변」</li>
-<li>응급실 비용: 국민건강보험법 시행규칙(2024-09-13 시행), 건강보험심사평가원 질의응답(머니투데이 보도)</li>
-<li>병원 좌표·공식 진료시간·응급실 실시간 정보: 국립중앙의료원 전국 응급의료기관 정보 조회 서비스, 전국 병·의원 찾기 서비스(공공데이터포털, 자동 갱신). 자동 수집이 실패하면 OpenStreetMap Nominatim 좌표(© OpenStreetMap contributors, ODbL)를 사용</li>
-<li>장중첩증 의학 정보: 김용국 외, 소아과 46(1), 2003 · StatPearls “Intussusception” · PMC7234032</li>
+<li>응급실 비용: <a href="https://www.law.go.kr/LSW/nwRvsLsInfoR.do?lsiSeq=265427" target="_blank" rel="noopener">국민건강보험법 시행규칙 일부개정령(보건복지부령 제1055호, 2024-09-13 시행)</a>, <a href="https://www.mt.co.kr/thebio/2024/09/13/2024091310054833855" target="_blank" rel="noopener">적용 대상 해설(머니투데이, 2024-09-13)</a></li>
+<li>장중첩증 의학 정보: <a href="https://www.e-cep.org/journal/view.php?number=2003460107" target="_blank" rel="noopener">김용국 외, 「소아 장중첩증에서 공기 주입 정복술 시행 도중 발생한 장천공」, 소아과 46(1), 2003</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK431078/" target="_blank" rel="noopener">StatPearls “Child Intussusception”</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7234032/" target="_blank" rel="noopener">PMC7234032</a></li>
 </ul>
 </footer>
 
@@ -445,10 +457,10 @@ const F = [
  phones:[{label:"대표전화",number:"042-259-1119"}],
  address:"대전광역시 서구 둔산서로 95 (둔산동)",hours:"응급실 24시간",
  ped:"확인된 자료 없음",intus:"unk",red:"unk",sched:"24",note:"2026-09 지역응급의료센터 재지정."},
-{id:"cj-hankook",region:"A",type:"loc",name:"청주한국병원",tag:"청주 상당구 영운동 · 거점 지역응급의료센터",lat:36.6201437,lng:127.4961030,
+{id:"cj-hankook",region:"A",type:"loc",name:"청주한국병원",tag:"청주 상당구 영운동 · 지역응급의료센터",lat:36.6201437,lng:127.4961030,
  phones:[{label:"응급실",number:"043-222-6177",unverified:true},{label:"대표전화",number:"043-222-7000"}],
  address:"충청북도 청주시 상당구 단재로 106 (영운동)",hours:"응급실 24시간",
- ped:"응급의학과·소아청소년과 진료과 있음 · 소아 전문의 상주 여부 미확인",intus:"unk",red:"unk",sched:"24",note:"2024-09 거점 지역응급의료센터 지정(중증 응급환자 중심)."},
+ ped:"응급의학과·소아청소년과 진료과 있음 · 소아 전문의 상주 여부 미확인",intus:"unk",red:"unk",sched:"24",note:"거점 지역응급의료센터 지정 여부는 공식 출처로 다시 확인 중입니다."},
 {id:"cj-sungmo",region:"A",type:"etc",name:"청주성모병원",tag:"청주 청원구 주중동",lat:36.6730838,lng:127.4848201,
  phones:[{label:"응급실",number:"043-219-8119",unverified:true},{label:"대표전화",number:"043-219-8000"}],
  address:"충청북도 청주시 청원구 주성로 173-19 (주중동)",hours:"응급진료 가능 병원으로 안내됨",
@@ -470,7 +482,7 @@ const F = [
  phones:[{label:"응급실 안내",number:"031-219-7777"},{label:"대표전화",number:"1688-6114"}],
  address:"경기도 수원시 영통구 월드컵로 164 (원천동)",hours:"소아응급전문의 24시간 상주",
  ped:"소아응급전문의 24시간 상주",intus:"unk",red:"unk",sched:"ajou",
- caution:"2025년 4월 기준 “수요일 07:00부터 익일 07:00까지 소아응급 진료를 운영하지 않음” 이력이 있습니다. 이후 변경 여부는 미확인입니다."},
+ caution:"2026-10-29 보도: 소아응급 전문의 9명 중 7명이 사직 의사를 밝혔습니다. 소아응급 진료가 제한될 수 있으니 출발 전 꼭 전화로 확인하세요. (2024년 수·토요일 제한 진료 이력 있음)"},
 {id:"samsung-seoul",region:"B",type:"etc",name:"삼성서울병원",tag:"서울 강남 일원동",lat:37.4884518,lng:127.0853414,
  phones:[{label:"응급실",number:"02-3410-2053"},{label:"대표전화",number:"1599-3114"}],
  address:"서울특별시 강남구 일원로 81 (일원동)",hours:"24시간",
@@ -500,13 +512,13 @@ const F = [
 {id:"n-joel",region:"A",type:"night",name:"조엘소아청소년과의원",tag:"청주 흥덕구 가경동 · 달빛어린이병원",
  phones:[{label:"대표전화",number:"043-235-8575"}],address:"충청북도 청주시 흥덕구 서부로 1303, 2층 (가경동)",
  hours:"토·일·공휴일 09:00~21:00 · 평일 야간 진료 정보 없음",ped:"소아청소년과",intus:"na",red:"na",sched:{wk:null,we:[9,21]}},
-{id:"n-bestian",region:"A",type:"night",name:"오송베스티안병원",tag:"청주 흥덕구 오송읍 · 달빛어린이병원 · 화상전문병원",lat:36.6362223,lng:127.3216022,
+{id:"n-bestian",region:"A",type:"night",name:"오송베스티안병원",tag:"청주 흥덕구 오송읍 · 달빛어린이병원",lat:36.6362223,lng:127.3216022,
  phones:[{label:"응급실",number:"043-904-8925",unverified:true},{label:"대표전화",number:"043-910-7575",unverified:true}],address:"충청북도 청주시 흥덕구 오송읍 오송생명1로 191 (연제리 682-1)",
- hours:"달빛 진료 평일 23:00까지(시작 시각 미확인) · 토·일·공휴일 10:00~18:00 (지정 보도 기준)",ped:"소아 경증 진료 · 보건복지부 지정 화상전문병원(응급실 운영)",intus:"na",red:"na",sched:{wk:["?",23],we:[10,18]},
- note:"화상이면 이곳이 청주권 화상전문병원입니다. 장중첩증 정복술 가능 여부는 확인되지 않았습니다."},
+ hours:"달빛 진료 평일 23:00까지(시작 시각 미확인) · 토·일·공휴일 10:00~18:00 (지정 보도 기준)",ped:"소아 경증 진료(달빛어린이병원) · 응급실 운영",intus:"na",red:"na",sched:{wk:["?",23],we:[10,18]},
+ note:"보건복지부 화상 전문병원 지정 이력(2021년 제4기 지정 보도)이 있습니다. 현재 지정 여부와 장중첩증 정복술 가능 여부는 확인되지 않았습니다."},
 {id:"n-choids",region:"A",type:"night",name:"최동석소아청소년과의원",tag:"청주 상당구 용암동 · 소아청소년과의원",
  phones:[{label:"대표전화",number:"043-298-7000",unverified:true}],address:"충청북도 청주시 상당구 월평로 182 (용암동)",
- hours:"24시간 진료로 안내한 곳과 21시까지로 안내한 곳이 엇갈립니다",ped:"소아청소년과",intus:"na",red:"na",sched:"unk"},
+ hours:"24시간 진료로 안내한 곳과 21시까지로 안내한 곳이 엇갈립니다",ped:"소아청소년과",intus:"na",red:"na",sched:"unk",disputed:true},
 {id:"n-dtsungmo",region:"B",type:"night",name:"동탄성모병원",tag:"화성 동탄 산척동 · 달빛어린이병원",
  phones:[{label:"대표전화",number:"031-375-1122"}],address:"경기도 화성시 동탄순환대로 127-19 (산척동)",
  hours:"달빛 진료 평일 18:00~23:00 · 주말 마감은 안내마다 23시·18시로 다름",ped:"소아청소년과",intus:"na",red:"na",sched:{wk:[18,23],we:null}},
@@ -594,6 +606,8 @@ if (LIVE && LIVE.fac) {
     if (!L) continue;
     if (L.gone) { GONE.push(f.name); F.splice(i, 1); continue; }
     if (typeof L.lat === "number" && typeof L.lng === "number") { f.lat = L.lat; f.lng = L.lng; }
+    const digits = n => String(n).replace(/[^0-9]/g, "");
+    if (L.tel1 && !f.phones.some(p => digits(p.number) === digits(L.tel1))) f.phones.push({ label: "대표전화(공식 등록)", number: L.tel1 });
     f.live = L;
   }
 }
@@ -612,7 +626,7 @@ function kst() {
   return { dow, h: (+g("hour") % 24) + (+g("minute")) / 60 };
 }
 const NOW = kst();
-function nowState(f) {
+function curState(f) {
   const s = f.sched, { dow, h } = NOW;
   if (s === "24") return ["open", "응급실 24시간"];
   if (s === "unk") return ["check", "진료 시간 확인 필요"];
@@ -622,16 +636,51 @@ function nowState(f) {
     if (Date.now() > Date.UTC(2026, 10, 29, 15, 0)) return ["check", "소아응급 야간 운영 확인 필요 · 성인 응급실은 24시간"];
     return night === 4 ? ["check", "목요일 야간 진료일(11월) · 전화 확인"] : ["check", "야간 제한: 신생아·심폐소생술·뇌전증지속상태만"];
   }
-  if (s === "ajou") {
-    const wedBlock = (dow === 3 && h >= 7) || (dow === 4 && h < 7);
-    return wedBlock ? ["check", "수요일 소아응급 휴진 이력 · 전화 확인"] : ["open", "소아응급 24시간"];
-  }
+  if (s === "ajou") return ["check", "소아응급 의료진 사직 예고 보도 · 전화 확인"];
   const weekend = dow === 0 || dow === 6, r = weekend ? s.we : s.wk;
   if (!r) return ["check", weekend ? "주말 진료 시간 확인 필요" : "평일 야간 진료 정보 없음"];
   if (r[0] === "?") return h < r[1] ? ["check", "평일 23시까지 · 시작 시각 확인"] : ["closed", "오늘 진료 끝"];
   if (h >= r[0] && h < r[1]) return ["open", "지금 진료 시간"];
   if (h < r[0]) return ["check", weekend ? "진료 시작 전" : "야간 진료 전 · 주간 진료는 전화 확인"];
   return ["closed", "오늘 진료 끝"];
+}
+/* 공식 등록 진료시간(API) 기준 판단. 1=월 … 7=일. 공휴일(8)은 알 수 없어 반영하지 않음 */
+const apiDay = d => d === 0 ? 7 : d;
+const hhmm = t => +t.slice(0, 2) + (+t.slice(2)) / 60;
+function apiOpen(f) {
+  const t = f.live && f.live.times; if (!t || !Object.keys(t).length) return null;
+  const { dow, h } = NOW, r = t[String(apiDay(dow))];
+  if (!r || !r[0]) return false;
+  const s0 = hhmm(r[0]), e0 = hhmm(r[1]);
+  return e0 > s0 ? (h >= s0 && h < e0) : (h >= s0 || h < e0);
+}
+/* 병원 안내·보도 기준으로 지금 열려 있는지: true / false / null(알 수 없음) */
+function curOpen(f) {
+  const sc = f.sched; if (!sc || typeof sc !== "object") return null;
+  const { dow, h } = NOW, r = (dow === 0 || dow === 6) ? sc.we : sc.wk;
+  if (!r) return null;
+  if (r[0] === "?") return h < r[1];
+  if (h >= r[0] && h < r[1]) return true;
+  return h >= r[1] ? false : null;
+}
+function nowState(f) {
+  if (f.type !== "night") return curState(f);
+  const a = apiOpen(f);
+  if (a === null) return curState(f);
+  if (f.disputed) return ["check", (a ? "공식 등록상 진료 시간" : "공식 등록상 진료 시간 아님") + " · 안내 엇갈려 전화 확인"];
+  const c = curOpen(f);
+  if (c === null) return a ? ["open", "공식 등록상 진료 시간"] : ["closed", "공식 등록상 진료 시간 아님"];
+  if (a === c) return a ? ["open", "지금 진료 시간"] : ["closed", "오늘 진료 끝"];
+  return ["check", "공식 등록 시간과 병원 안내가 달라요 · 전화 확인"];
+}
+/* 공식 등록 시간과 병원 안내·보도의 마감 시각이 다르면 카드에 표시 */
+function hoursConflict(f) {
+  const t = f.live && f.live.times, sc = f.sched;
+  if (f.type !== "night" || !t || !sc || typeof sc !== "object") return "";
+  const out = [];
+  const cmp = (label, apiKey, r) => { const a = t[apiKey]; if (!a || !r) return; const ae = hhmm(a[1]); if (Math.abs(ae - r[1]) >= 0.5) out.push(label + " 마감 공식 등록 " + hm(a[1]) + " / 병원 안내·보도 " + String(r[1]).padStart(2, "0") + ":00"); };
+  cmp("평일", "1", sc.wk); cmp("토요일", "6", sc.we);
+  return out.length ? "공식 등록 시간과 병원 안내·보도가 다릅니다(" + out.join(", ") + "). 출발 전 전화로 확인하세요." : "";
 }
 F.forEach(f => { f.now = nowState(f); });
 const NOWC = { open: "b-ok", check: "b-warn", closed: "b-gray" };
@@ -679,12 +728,12 @@ function card(f) {
     '<h3>' + esc(f.name) + '</h3><p class="tag">' + esc(f.tag) + '</p>' +
     '<div class="facts"><span class="fact"><b>장중첩</b><span class="badge ' + I[0] + '">' + I[1] + '</span></span><span class="fact"><b>정복술</b><span class="badge ' + R[0] + '">' + R[1] + '</span></span></div>' +
     (f.caution ? '<p class="caution">' + esc(f.caution) + '</p>' : "") +
+    (hoursConflict(f) ? '<p class="caution warnc">' + esc(hoursConflict(f)) + '</p>' : "") +
     LP.top +
-    '<div class="acts"><a class="btn call pcall" href="' + telHref(f.phones[0].number) + '" target="_top" data-name="' + esc(f.name) + '" data-number="' + esc(f.phones[0].number) + '"><span>전화</span><b>' + esc(f.phones[0].number) + '</b></a>' +
+    '<div class="acts"><a class="btn call pcall" href="' + telHref(f.phones[0].number) + '" target="_top" data-name="' + esc(f.name) + '" data-number="' + esc(f.phones[0].number) + '"><span>전화</span><b>' + esc(f.phones[0].number) + '</b><small>' + esc(f.phones[0].label) + (f.phones[0].unverified ? ' · 미검증' : '') + '</small></a>' +
     '<a class="btn" href="' + mapTo + '" target="_blank" rel="noopener">카카오맵</a>' +
     '<a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">네이버 지도</a>' +
     (hasXY(f) ? '<button type="button" class="btn ghost onmap" data-id="' + esc(f.id) + '">위치</button>' : '') + '</div>' +
-    '<p class="plabel">' + esc(f.phones[0].label) + (f.phones[0].unverified ? ' (미검증)' : '') + '</p>' +
     '<details class="acc"><summary>자세히' + (more.length ? ' · 다른 번호 ' + more.length + '개' : '') + ' · 운영 시간 · 소아 진료</summary>' +
     phoneRows(f.name, f.phones) +
     '<dl class="kv" style="margin-top:10px"><div><dt>소아 진료</dt><dd>' + esc(f.ped) + '</dd></div>' +

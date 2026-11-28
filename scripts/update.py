@@ -86,7 +86,7 @@ def build(rt):
             "complete": rt["complete"], "fac": {}}
     for fid, m in FAC.items():
         h = m["hpid"]; b = basic["hpid"].get(h, {})
-        live["fac"][fid] = {"hpid": h, "lat": b.get("lat"), "lng": b.get("lng"), "times": b.get("times", {}),
+        live["fac"][fid] = {"hpid": h, "lat": b.get("lat"), "lng": b.get("lng"), "times": b.get("times", {}), "tel1": b.get("tel1", ""),
                             "gone": b.get("gone", False), "beds": rt["beds"].get(h), "msgs": rt["msgs"].get(h, [])}
     with open(os.path.join(ROOT, "src/index.html"), encoding="utf-8") as f: html = f.read()
     marker = "/*LIVE_JSON*/null"
