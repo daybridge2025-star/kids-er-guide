@@ -107,7 +107,7 @@ button{font-family:inherit;color:inherit}
 .facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px}.fact{display:inline-flex;align-items:center;gap:6px}.fact b{color:var(--ink3);font-weight:800}
 .livetop{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--graybg);font-size:14px}.livetop .lh{font-size:12px;font-weight:700;color:var(--ink3)}.livetop ul{margin:4px 0 0;padding-left:18px;color:var(--warn);font-weight:700}
 .lm{margin:6px 0 0;padding-left:18px;font-size:14px}
-.acts .btn{flex:1 1 auto}.acts .pcall{flex:2 1 auto;gap:8px;font-size:16px}.acts .pcall b{font-variant-numeric:tabular-nums;font-size:17px}.plabel{font-size:12.5px;color:var(--ink3);margin-top:4px;padding-left:4px}
+.acts .btn{flex:1 1 auto}.acts .pcall{flex:1 1 100%;gap:8px;font-size:16px}.acts .pcall b{font-variant-numeric:tabular-nums;font-size:17px}.plabel{font-size:12.5px;color:var(--ink3);margin-top:4px;padding-left:4px}
 @media(max-width:640px){.card{padding:14px}.ctop{margin-bottom:6px}}
 details.secd>summary{list-style:none;cursor:pointer}details.secd>summary::-webkit-details-marker{display:none}
 details.secd>summary h2::after{content:"펼치기";font-size:13px;font-weight:700;color:var(--ink3);margin-left:10px;vertical-align:3px}
@@ -681,8 +681,9 @@ function card(f) {
     (f.caution ? '<p class="caution">' + esc(f.caution) + '</p>' : "") +
     LP.top +
     '<div class="acts"><a class="btn call pcall" href="' + telHref(f.phones[0].number) + '" target="_top" data-name="' + esc(f.name) + '" data-number="' + esc(f.phones[0].number) + '"><span>전화</span><b>' + esc(f.phones[0].number) + '</b></a>' +
-    '<a class="btn" href="' + mapTo + '" target="_blank" rel="noopener">길찾기</a>' +
-    (hasXY(f) ? '<button type="button" class="btn ghost onmap" data-id="' + esc(f.id) + '">지도</button>' : '') + '</div>' +
+    '<a class="btn" href="' + mapTo + '" target="_blank" rel="noopener">카카오맵</a>' +
+    '<a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">네이버 지도</a>' +
+    (hasXY(f) ? '<button type="button" class="btn ghost onmap" data-id="' + esc(f.id) + '">위치</button>' : '') + '</div>' +
     '<p class="plabel">' + esc(f.phones[0].label) + (f.phones[0].unverified ? ' (미검증)' : '') + '</p>' +
     '<details class="acc"><summary>자세히' + (more.length ? ' · 다른 번호 ' + more.length + '개' : '') + ' · 운영 시간 · 소아 진료</summary>' +
     phoneRows(f.name, f.phones) +
@@ -691,7 +692,6 @@ function card(f) {
     (f.redNote ? '<div><dt>정복술</dt><dd>' + esc(f.redNote) + '</dd></div>' : '') +
     '<div><dt>주소</dt><dd>' + esc(f.address) + '</dd></div><div><dt>운영</dt><dd>' + esc(f.hours) + '</dd></div>' + officialTimes(f) +
     (f.note ? '<div><dt>비고</dt><dd>' + esc(f.note) + '</dd></div>' : '') + '</dl>' + LP.rest +
-    '<div class="acts"><a class="btn" href="https://map.naver.com/p/search/' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">네이버 지도</a></div>' +
     '</details></article>';
 }
 const list = document.getElementById("list");
