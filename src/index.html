@@ -206,6 +206,7 @@ dl.kv dd{margin:0}
 footer{border-top:1px solid var(--line);margin-top:30px;padding-block:24px 44px;font-size:14px;color:var(--ink2)}
 footer ul{margin:8px 0 0;padding-left:18px}
 footer li+li{margin-top:2px}
+.upd{margin:8px 0 10px}.upd li+li{margin-top:6px}
 footer p+p{margin-top:8px}
 /* bottom sheet + toast */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(11,17,28,.25);padding:10px 0 calc(16px + env(safe-area-inset-bottom,0px))}
@@ -377,14 +378,21 @@ body.sheet-open .toast{bottom:calc(220px + env(safe-area-inset-bottom,0px))}
 
 <footer class="in" id="src">
 <p><b>⑤ 출처와 갱신</b></p>
-<p>응급실 수용 여부와 진료 일정은 매일 바뀝니다. 대학병원 13곳의 수용 정보는 <b>2026-11-25 05:41</b>, 청주권 응급실·야간 소아과와 증상·이용 안내는 <b>2026-11-28</b> 확인한 내용입니다. 응급실 가용병상과 진료 제한 메시지는 국립중앙의료원(E-Gen) 공공데이터로 매시간, 기관 좌표·공식 진료시간·운영 여부는 매일 자동 갱신됩니다. 장중첩 수용·정복술·증상 안내는 사람이 확인해 반영하며, 그사이 상태가 바뀔 수 있으니 출발 전 반드시 전화로 다시 확인하세요. <b>(미검증)</b> 표시 번호는 제보받은 번호로 공개 자료와 아직 대조하지 못했습니다. 기관 등급은 2026년 응급의료기관 재지정(2026-11 시행) 결과에 따라 바뀔 수 있습니다. "지금 진료 시간" 표시는 안내된 운영 시간으로 계산하며 공휴일과 임시 휴진은 반영하지 않습니다. 의학 정보는 일반 안내이며 진료를 대신하지 않습니다.</p>
+<ul class="upd">
+<li><b>응급실 가용병상 · 진료 제한 메시지</b>: 국립중앙의료원(E-Gen) 공공데이터로 매시간 자동 갱신 · 마지막 갱신 <span id="uLive">자동 갱신 데이터 없음</span></li>
+<li><b>기관 좌표 · 공식 진료시간 · 운영 여부</b>: 매일 새벽 자동 확인 · 마지막 확인 <span id="uBasic">자동 갱신 데이터 없음</span></li>
+<li><b>장중첩 수용 · 정복술</b>(대학병원): 사람이 확인해 반영 · 2026-11-25 05:41 확인</li>
+<li><b>청주권 응급실 · 야간 소아과 운영 문구, 증상 · 응급실 이용 안내</b>: 사람이 확인해 반영 · 2026-11-28 확인</li>
+</ul>
+<p>사람이 확인하는 정보는 매주 일요일 새벽 점검합니다. 그사이 상태가 바뀔 수 있으니 출발 전 반드시 전화로 다시 확인하세요. <b>(미검증)</b> 표시 번호는 제보받은 번호로 공개 자료와 아직 대조하지 못했습니다. 기관 등급은 2026년 응급의료기관 재지정(2026-11 시행) 결과에 따라 바뀔 수 있습니다. "지금 진료 시간" 표시는 안내된 운영 시간으로 계산하며 공휴일과 임시 휴진은 반영하지 않습니다. 의학 정보는 일반 안내이며 진료를 대신하지 않습니다.</p>
+<p><b>참고한 자료</b></p>
 <ul>
-<li>응급의료포털 E-Gen(국립중앙의료원) 실시간 응급실 정보 — 2026-11-24/25 확인</li>
+<li>응급의료포털 E-Gen(국립중앙의료원) 실시간 응급실 정보 — 장중첩 수용 여부 2026-11-24/25 확인</li>
 <li>각 병원 공식 홈페이지·응급진료 안내 (서울대어린이병원, 서울아산병원, 삼성서울병원, 분당차병원, 세브란스병원, 순천향대 천안병원 등)</li>
 <li>소아전문응급의료센터 14곳 명단: 보건복지부 2026-05 지정 보도(데일리메디 등). 대전을지대병원 지역응급의료센터 재지정(2026-09), 청주한국병원 거점 지역응급의료센터 지정(2024-09)</li>
 <li>E-Gen 응급실 메시지 — 세종충남대 소아전문응급의료센터 11월 야간 제한 (게시 11/22~11/29, 11/28 확인)</li>
 <li>세종충남대병원 소아응급 야간 운영 일정 보도 (2026-03), 아주대병원 수요일 휴진 이력 (2025-04)</li>
-<li>청주·화성 달빛어린이병원 진료시간: 육아크루 지역별 안내, 굿닥·모두닥(공공데이터 기반) — 2026-11-28 확인. 오송 베스티안병원 달빛어린이병원 지정(KPI뉴스), 화상전문병원 지정(코메디닷컴)</li>
+<li>청주·화성 달빛어린이병원 진료시간 문구: 육아크루 지역별 안내, 굿닥·모두닥(공공데이터 기반) — 2026-11-28 확인(공식 등록 진료시간은 카드 ‘자세히’에 자동 표시). 오송 베스티안병원 달빛어린이병원 지정(KPI뉴스), 화상전문병원 지정(코메디닷컴)</li>
 <li>청주한국병원(충청북도 의료관광 안내), 청주성모병원(메디어스), 청주효성병원(충청북도 안내) 주소·대표번호</li>
 <li>증상 안내: <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6951" target="_blank" rel="noopener">질병관리청 국가건강정보포털</a> 「소아 발열 대처법」「크루프」「심폐소생술(기도폐쇄)」「대변 이상」「구역질과 구토」「가정 내 아동안전」「독극물 섭취」「외상성 뇌손상」「화상」「아나필락시스」「소아 청소년의 혈변 및 흑혈변」</li>
 <li>응급실 비용: 국민건강보험법 시행규칙(2024-09-13 시행), 건강보험심사평가원 질의응답(머니투데이 보도)</li>
@@ -826,6 +834,10 @@ if (LIVE) {
   ind.textContent = "실시간 정보 " + LIVE.generated.slice(5, 16).replace("-", "/").replace("T", " ") + " 갱신";
   ind.classList.toggle("old", age > 3);
   if (age > 3) { const st = document.getElementById("stale"); st.textContent = "자동 갱신이 " + Math.floor(age) + "시간째 멈춰 있습니다. E-Gen과 전화로 확인하세요."; st.hidden = false; }
+}
+if (LIVE) {
+  document.getElementById("uLive").textContent = LIVE.generated.slice(0, 16).replace("T", " ");
+  if (LIVE.checked) document.getElementById("uBasic").textContent = LIVE.checked;
 }
 const geoBtn = document.getElementById("geo"), geoMsg = document.getElementById("geoMsg");
 const INAPP = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
